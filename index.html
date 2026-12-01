@@ -3,138 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web Technologies with Microsoft Azure – Interactive Quiz</title>
+  <title>Cloud Security in Microsoft Azure — Interactive MCQ Quiz</title>
   <style>
     :root {
-      --bg: #0d0f13;
-      --surface: #14161b;
-      --surface-opt: #191c22;
-      --surface-opt-hover: #21252e;
-      --border: #262a34;
-      --border-opt: #2d323e;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --blue: #2563eb;
-      --blue-hover: #1d4ed8;
-      --green-bg: rgba(6, 78, 59, 0.55);
+      --bg: #0e1117;
+      --surface: #161b22;
+      --surface-hover: #1c222d;
+      --border: #262c3a;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --green-bg: rgba(16, 185, 129, 0.14);
       --green-border: #10b981;
-      --green-text: #d1fae5;
-      --green-label: #6ee7b7;
-      --red-bg: rgba(127, 29, 29, 0.55);
-      --red-border: #f43f5e;
-      --red-text: #ffe4e6;
-      --red-label: #fda4af;
+      --green-text: #a7f3d0;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+    }
+
+    body {
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 24px 16px 64px;
     }
 
-    @media (min-width: 640px) {
-      .container {
-        padding: 32px 24px 72px;
-      }
+    header.topbar {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
     }
 
-    h1 {
-      margin: 0 0 8px;
+    .title {
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      margin: 0 0 8px;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
-    .meta-line {
-      margin: 0 0 20px;
-      color: #71717a;
-      font-size: 0.85rem;
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
-    .toolbar {
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #c9d1d9;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-hover);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .module-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
     }
 
-    .tabs {
+    .module-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .module-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .banner-actions {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 4px;
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #181b22;
-      color: #d4d4d8;
-      padding: 10px 16px;
+    .action-btn {
+      min-height: 40px;
+      padding: 8px 16px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: #1f2633;
+      color: #e6edf3;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
-      min-height: 42px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
-    .tab-btn:hover {
-      background: #222630;
+    .action-btn:hover {
+      background: #283142;
+    }
+
+    .action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
-    .tab-btn.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #ffffff;
+    .action-btn.primary:hover {
+      background: var(--accent-hover);
     }
 
-    .tab-btn:focus-visible,
-    .opt-btn:focus-visible,
-    .action-btn:focus-visible {
-      outline: 2px solid #60a5fa;
-      outline-offset: 2px;
-    }
-
-    .progress-text {
-      font-size: 0.875rem;
-      color: var(--text-muted);
+    .score-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+    }
+
+    .score-panel.visible {
+      display: block;
+    }
+
+    .score-panel h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .score-panel p {
+      color: #c9d1d9;
+      font-size: 0.92rem;
     }
 
     .questions-list {
@@ -143,370 +192,334 @@
       gap: 16px;
     }
 
-    .q-card {
+    .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px 16px;
+      padding: 20px;
     }
 
-    @media (min-width: 640px) {
-      .q-card {
-        padding: 22px 24px;
-      }
-    }
-
-    .q-title {
-      margin: 0 0 14px;
-      font-size: 1rem;
+    .question-text {
+      font-size: 1.02rem;
       font-weight: 600;
-      color: #f4f4f5;
-      line-height: 1.5;
+      color: #ffffff;
+      margin-bottom: 14px;
     }
 
-    @media (min-width: 640px) {
-      .q-title {
-        font-size: 1.05rem;
-      }
-    }
-
-    .options {
+    .options-grid {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .opt-btn {
-      appearance: none;
+    .option-btn {
       width: 100%;
-      min-height: 46px;
-      text-align: left;
-      background: var(--surface-opt);
-      border: 1px solid var(--border-opt);
+      min-height: 48px;
+      padding: 12px 16px;
       border-radius: 8px;
-      padding: 12px 14px;
-      color: #e4e4e7;
-      font-size: 0.94rem;
-      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: #0e1117;
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .opt-btn:hover:not(:disabled) {
-      background: var(--surface-opt-hover);
-      border-color: #3f4656;
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: #3d475c;
     }
 
-    .opt-btn:disabled {
+    .option-btn:disabled {
       cursor: default;
     }
 
-    .opt-btn.is-correct {
+    .option-btn.correct {
       background: var(--green-bg);
       border-color: var(--green-border);
       color: var(--green-text);
     }
 
-    .opt-btn.is-wrong {
+    .option-btn.wrong {
       background: var(--red-bg);
       border-color: var(--red-border);
       color: var(--red-text);
     }
 
-    .opt-btn.is-dimmed {
-      background: #13151a;
-      border-color: #20232c;
-      color: #71717a;
-    }
-
-    .opt-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
+    .status-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .opt-badge.correct {
-      color: var(--green-label);
-    }
-
-    .opt-badge.wrong {
-      color: var(--red-label);
-    }
-
-    .answer-callout {
+    .answer-reveal {
       margin-top: 12px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       font-size: 0.9rem;
-      color: var(--green-label);
-      font-weight: 500;
+      color: var(--green-text);
+      font-weight: 600;
     }
 
-    .footer-actions {
-      margin-top: 24px;
+    .bottom-bar {
+      margin-top: 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
-    .action-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 11px 20px;
-      min-height: 44px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .action-primary {
-      background: var(--blue);
-      color: #ffffff;
-    }
-
-    .action-primary:hover {
-      background: var(--blue-hover);
-    }
-
-    .action-secondary {
-      background: #1c1f27;
-      border-color: var(--border);
-      color: #e4e4e7;
-    }
-
-    .action-secondary:hover {
-      background: #252934;
-    }
-
-    .score-box {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 24px;
-      display: none;
-    }
-
-    .score-box.visible {
-      display: block;
-    }
-
-    .score-heading {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .score-meta {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 12px 48px;
+      }
+      .question-card {
+        padding: 16px;
+      }
+      .option-btn {
+        padding: 12px;
+        font-size: 0.92rem;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <h1>All Modules – Interactive Quiz</h1>
-    <p class="subtitle">Click a module tab, select answers, get instant feedback, then show your score.</p>
-    <p class="meta-line">Web Technologies with Microsoft Azure · B.C.A – III Semester · 5 Modules · 100 MCQs</p>
+  <div class="container">
+    <header class="topbar">
+      <h1 class="title">All Modules – Interactive Quiz</h1>
+      <p class="subtitle">Click a module tab, select answers, get instant feedback, then show your score.</p>
+    </header>
 
-    <div class="toolbar">
-      <div class="tabs" id="module-tabs" role="tablist" aria-label="Quiz Modules"></div>
-      <div class="progress-text" id="module-progress">0 / 20 answered</div>
-    </div>
+    <div id="tabsBar" class="tabs-bar" role="tablist" aria-label="Quiz Modules"></div>
 
-    <div class="questions-list" id="questions-list"></div>
-
-    <div class="footer-actions">
-      <button type="button" class="action-btn action-primary" id="show-score-btn">Show Score</button>
-      <button type="button" class="action-btn action-secondary" id="reset-module-btn">Reset Module</button>
-    </div>
-
-    <section class="score-box" id="score-box" aria-live="polite">
-      <h2 class="score-heading" id="score-heading"></h2>
-      <p class="score-meta" id="score-meta"></p>
+    <section class="module-banner" aria-live="polite">
+      <div>
+        <div id="moduleHeading" class="module-heading"></div>
+        <div id="moduleMeta" class="module-meta"></div>
+      </div>
+      <div class="banner-actions">
+        <button id="showScoreBtn" type="button" class="action-btn primary">Show Score</button>
+        <button id="resetModuleBtn" type="button" class="action-btn">Reset Module</button>
+      </div>
     </section>
-  </main>
+
+    <section id="scorePanel" class="score-panel" aria-live="polite"></section>
+
+    <main id="questionsList" class="questions-list"></main>
+
+    <footer class="bottom-bar">
+      <div id="overallProgress" class="module-meta"></div>
+      <div class="banner-actions">
+        <button id="bottomScoreBtn" type="button" class="action-btn primary">Show Score</button>
+        <button id="resetAllBtn" type="button" class="action-btn">Reset All Modules</button>
+      </div>
+    </footer>
+  </div>
 
   <script>
-    (function () {
-      const MODULES = [{"id":"module-1","label":"Module 1","title":"MODULE 1","questions":[{"number":1,"question":"1. What is an IP address?","options":[{"key":"A","text":"A. A name given to a website"},{"key":"B","text":"B. A unique numerical label assigned to each device on a network"},{"key":"C","text":"C. A type of web browser"},{"key":"D","text":"D. A protocol for sending emails"}],"correctKey":"B","answerText":"Answer: B. A unique numerical label assigned to each device on a network"},{"number":2,"question":"2. What does DNS stand for?","options":[{"key":"A","text":"A. Data Network System"},{"key":"B","text":"B. Domain Name Server"},{"key":"C","text":"C. Domain Name System"},{"key":"D","text":"D. Digital Network Service"}],"correctKey":"C","answerText":"Answer: C. Domain Name System"},{"number":3,"question":"3. Which of the following is a void (empty) HTML element?","options":[{"key":"A","text":"A. <p>"},{"key":"B","text":"B. <div>"},{"key":"C","text":"C. <img>"},{"key":"D","text":"D. <span>"}],"correctKey":"C","answerText":"Answer: C. <img>"},{"number":4,"question":"4. Which HTML tag is used to create hyperlink?","options":[{"key":"A","text":"A. <a>"},{"key":"B","text":"B. <link>"},{"key":"C","text":"C. <href>"},{"key":"D","text":"D. <url>"}],"correctKey":"A","answerText":"Answer: A. <a>"},{"number":5,"question":"5. What is a Web Browser?","options":[{"key":"A","text":"A. A software used to design websites"},{"key":"B","text":"B. A server that stores web pages"},{"key":"C","text":"C. A software application used to access and view websites"},{"key":"D","text":"D. A type of internet service provider"}],"correctKey":"C","answerText":"Answer: C. A software application used to access and view websites"},{"number":6,"question":"6. What is the function of a Web Server?","options":[{"key":"A","text":"A. It sends requests to the client"},{"key":"B","text":"B. It provides internet connectivity to users"},{"key":"C","text":"C. It translates domain names to IP addresses"},{"key":"D","text":"D. It stores and serves web pages to clients upon request"}],"correctKey":"D","answerText":"Answer: D. It stores and serves web pages to clients upon request"},{"number":7,"question":"7. What does the HTTP status code 404 indicate?","options":[{"key":"A","text":"A. Request was successful"},{"key":"B","text":"B. Internal server error"},{"key":"C","text":"C. The request has been redirected"},{"key":"D","text":"D. The requested resource was not found"}],"correctKey":"D","answerText":"Answer: D. The requested resource was not found"},{"number":8,"question":"8. What is Azure Static Web Apps primarily used for?","options":[{"key":"A","text":"A. To manage database servers"},{"key":"B","text":"B. To host and deploy static websites"},{"key":"C","text":"C. To create virtual machines on the cloud"},{"key":"D","text":"D. To monitor network traffic"}],"correctKey":"B","answerText":"Answer: B. To host and deploy static websites"},{"number":9,"question":"9. What is the correct structure of a URL?","options":[{"key":"A","text":"A. protocol://path/domain"},{"key":"B","text":"B. protocol://domain/path"},{"key":"C","text":"C. domain://protocol/path"},{"key":"D","text":"D. path://domain/protocol"}],"correctKey":"B","answerText":"Answer: B. protocol://domain/path"},{"number":10,"question":"10. Which element is used to create a table heading in HTML?","options":[{"key":"A","text":"A. <tr>"},{"key":"B","text":"B. <td>"},{"key":"C","text":"C. <thead>"},{"key":"D","text":"D. <th>"}],"correctKey":"D","answerText":"Answer: D. <th>"},{"number":11,"question":"11. How would you use an IP address and DNS together to access a website?","options":[{"key":"A","text":"A. Use DNS to translate the domain names into an IP address to reach the server"},{"key":"B","text":"B. Use the IP address to create a new domain name for the website"},{"key":"C","text":"C. Use the IP address to resolve the DNS server address"},{"key":"D","text":"D. Use DNS to host the website files and IP address to display them"}],"correctKey":"A","answerText":"Answer: A. Use DNS to translate the domain names into an IP address to reach the server"},{"number":12,"question":"12. How would you use Microsoft Azure to host a website?","options":[{"key":"A","text":"A. Store the website files in Azure Active Directory"},{"key":"B","text":"B. Configure a virtual network manually"},{"key":"C","text":"C. Deploy files to Azure Static Web Apps"},{"key":"D","text":"D. Upload files to an Azure DevOps repository only"}],"correctKey":"C","answerText":"Answer: C. Deploy files to Azure Static Web Apps"},{"number":13,"question":"13. What approach would you use to create both ordered and unordered lists in HTML?","options":[{"key":"A","text":"A. Use <list>and <items> tags"},{"key":"B","text":"B. Use <ul>for ordered lists and <ol>for unordered lists"},{"key":"C","text":"C. Use <ol> for ordered lists and <ul> for unordered lists"},{"key":"D","text":"D. Use a single <list> tag with a type attribute"}],"correctKey":"C","answerText":"Answer: C. Use <ol> for ordered lists and <ul> for unordered lists"},{"number":14,"question":"14. What approach would you use to link one webpage to another in HTML?","options":[{"key":"A","text":"A. Use <link> tag with src attribute"},{"key":"B","text":"B. Use <a> tag with href attribute"},{"key":"C","text":"C. Use <nav> tag with url attribute"},{"key":"D","text":"D. Use <div> tag with hrefattribute"}],"correctKey":"B","answerText":"Answer: B. Use <a> tag with href attribute"},{"number":15,"question":"15. How would you use the <table> element to organize data on a webpage?","options":[{"key":"A","text":"A. By using <table> with <row> and <col> tags"},{"key":"B","text":"B. By using <table> with <thead> and <tdata> tags only"},{"key":"C","text":"C. By using <table> with <p> and <div> tags"},{"key":"D","text":"D. By using <table> with <tr>, <td>, and <th> tags"}],"correctKey":"D","answerText":"Answer: D. By using <table> with <tr>, <td>, and <th> tags"},{"number":16,"question":"16. What would happen if the DNS sever is unavailable while browsing?","options":[{"key":"A","text":"A. The website will not load"},{"key":"B","text":"B. The website loads normally through a local backup"},{"key":"C","text":"C. The webpage loads slowly with images missing"},{"key":"D","text":"D. The web server directly connects without needing any address"}],"correctKey":"A","answerText":"Answer: A. The website will not load"},{"number":17,"question":"17. How would you display an image on a webpage using HTML?","options":[{"key":"A","text":"A. Use <image> tag with the link attribute"},{"key":"B","text":"B. Use <img> tag with src attribute"},{"key":"C","text":"C. Use <media> tag with href attribute"},{"key":"D","text":"D. Use <picture> tag with url attribute"}],"correctKey":"B","answerText":"Answer: B. Use <img> tag with src attribute"},{"number":18,"question":"18. What approach would you use to structure a user registration form in HTML?","options":[{"key":"A","text":"A. Use <form>with appropriate <input> fields and submit buttons"},{"key":"B","text":"B. Use <div>with <label> tags for text, email, and password fields"},{"key":"C","text":"C. Use <section>with plain text and an anchor link"},{"key":"D","text":"D. Use <table> with <td> cells without a form container"}],"correctKey":"A","answerText":"Answer: A. Use <form>with appropriate <input> fields and submit button"},{"number":19,"question":"19. What approach would you use to access Microsoft Azure services?","options":[{"key":"A","text":"A. By downloading the Azure desktop application and logging in with any email account"},{"key":"B","text":"B. By signing in through the Azure Portal using a Microsoft account"},{"key":"C","text":"C. By accessing Azure services through the GitHub repository settings"},{"key":"D","text":"D. By using the Azure CLI only without any browser based portal"}],"correctKey":"B","answerText":"Answer: B. By signing in through the Azure Portal using a Microsoft account"},{"number":20,"question":"20. What would happen if you deploy an updated HTML file to a repository connected to Azure Static Web Apps?","options":[{"key":"A","text":"A. The updated website is automatically built and redeployed through the connected workflow"},{"key":"B","text":"B. The existing website is permanently deleted without deploying the update"},{"key":"C","text":"C. The HTML file is converted into an Azure database table"},{"key":"D","text":"D. The website can be updated only by manually creating a new Azure resource"}],"correctKey":"A","answerText":"Answer: A. The updated website is automatically built and redeployed through the connected workflow"}]},{"id":"module-2","label":"Module 2","title":"MODULE 2","questions":[{"number":1,"question":"1. What is a semantic HTML element?","options":[{"key":"A","text":"A. An element that adds color to the webpage"},{"key":"B","text":"B. An element whose tag name describes the meaning and role of its content"},{"key":"C","text":"C. An element that only works in HTML5"},{"key":"D","text":"D. An element used only for navigation"}],"correctKey":"B","answerText":"Answer: B. An element whose tag name describes the meaning and role of its content"},{"number":2,"question":"2. What is the purpose of the <header> tag in HTML?","options":[{"key":"A","text":"A. To define the font size of the page"},{"key":"B","text":"B. To represent the introductory content of a page or section"},{"key":"C","text":"C. To create a navigation menu"},{"key":"D","text":"D. To display footer information"}],"correctKey":"B","answerText":"Answer: B. To represent the introductory content of a page or section"},{"number":3,"question":"3. What is the purpose of the ‘required’ attribute in an HTML form?","options":[{"key":"A","text":"A. To set a default value for the input field"},{"key":"B","text":"B. To style the input field"},{"key":"C","text":"C. To prevent form submission if the field is left empty"},{"key":"D","text":"D. To restrict the file type in a file upload"}],"correctKey":"C","answerText":"Answer: C. To prevent form submission if the field is left empty"},{"number":4,"question":"4. What semantic HTML element represents content that is related to, but not part of, the main content of a webpage?","options":[{"key":"A","text":"A. <section>"},{"key":"B","text":"B. <header>"},{"key":"C","text":"C. <article>"},{"key":"D","text":"D. <aside>"}],"correctKey":"D","answerText":"Answer: D. <aside>"},{"number":5,"question":"5. Which Microsoft Azure service is used to host static HTML, CSS and JavaScript websites?","options":[{"key":"A","text":"A. Azure Static Web Apps"},{"key":"B","text":"B. Azure Virtual Machine"},{"key":"C","text":"C. Azure SQL Database"},{"key":"D","text":"D. Azure Functions"}],"correctKey":"A","answerText":"Answer: A. Azure Static Web Apps"},{"number":6,"question":"6. What is the role of colspan in an HTML table?","options":[{"key":"A","text":"A. To merge rows vertically"},{"key":"B","text":"B. To add color to a column"},{"key":"C","text":"C. To make a single cell span across multiple columns horizontally"},{"key":"D","text":"D. To group columns together for styling"}],"correctKey":"C","answerText":"Answer: C. To make a single cell span across multiple columns horizontally"},{"number":7,"question":"7. What is the purpose of enctype=\"multipart/form-data\" in an HTML form?","options":[{"key":"A","text":"A. To encrypt the form data before sending"},{"key":"B","text":"B. To restrict the form to text input only"},{"key":"C","text":"C. To validate email format on submission"},{"key":"D","text":"D. To allow uploading and sending files along with form data"}],"correctKey":"D","answerText":"Answer: D. To allow uploading and sending files along with form data"},{"number":8,"question":"8. Which HTML attribute is used to validate user input against a specified regular expression?","options":[{"key":"A","text":"A. required"},{"key":"B","text":"B. pattern"},{"key":"C","text":"C. placeholder"},{"key":"D","text":"D. maxlength"}],"correctKey":"B","answerText":"Answer: B. pattern"},{"number":9,"question":"9. What is the primary purpose of the <article> tag in HTML?","options":[{"key":"A","text":"A. To group related sections together"},{"key":"B","text":"B. To represent standalone, self-contained element"},{"key":"C","text":"C. To link external stylesheets to a page"},{"key":"D","text":"D. To define the navigation menu of a webpage"}],"correctKey":"B","answerText":"Answer: B. To represent standalone, self-contained element"},{"number":10,"question":"10. Which Azure service can be used to store multimedia files such as images, audio, and videos?","options":[{"key":"A","text":"A. Azure SQL Database"},{"key":"B","text":"B. Azure Functions"},{"key":"C","text":"C. Azure Blob Storage"},{"key":"D","text":"D. Azure DevOps"}],"correctKey":"C","answerText":"Answer: C. Azure Blob Storage"},{"number":11,"question":"11. How does the <nav> tag relate to improving accessibility on a webpage?","options":[{"key":"A","text":"A. It automatically changes the navigation menu into a dropdown"},{"key":"B","text":"B. It prevents users from accessing links outside the navigation section"},{"key":"C","text":"C. It automatically adds styling to the navigation links"},{"key":"D","text":"D. It helps screen readers identify the navigation section of the webpage"}],"correctKey":"D","answerText":"Answer: D. It helps screen readers identify the navigation section of the webpage"},{"number":12,"question":"12. How does the accept attribute relate to restricting file selection in an HTML file input field?","options":[{"key":"A","text":"A. It automatically uploads the selected file to the server"},{"key":"B","text":"B. It restricts the selectable files to the specified file types"},{"key":"C","text":"C. It increases the maximum size of the selected file"},{"key":"D","text":"D. It encrypts the selected file before uploading"}],"correctKey":"B","answerText":"Answer: B. It restricts the selectable files to the specified file types"},{"number":13,"question":"13. How do validation layers relate to improving form validation in HTML?","options":[{"key":"A","text":"A. They add error colors to input fields"},{"key":"B","text":"B. They automatically fix incorrect input values"},{"key":"C","text":"C. They check input at multiple stages to prevent errors"},{"key":"D","text":"D. They restrict form fields to numeric values only"}],"correctKey":"C","answerText":"Answer: C. They check input at multiple stages to prevent errors"},{"number":14,"question":"14. What is meant by the <caption> element in an HTML table?","options":[{"key":"A","text":"A. It defines the first row of the table as a header row"},{"key":"B","text":"B. It merges the first column of the table with the header"},{"key":"C","text":"C. It adds a border around the entire table"},{"key":"D","text":"D. It provides a title or description for the table"}],"correctKey":"D","answerText":"Answer: D. It provides a title or description for the table"},{"number":15,"question":"15. How does the <header> tag differ from a <div> tag?","options":[{"key":"A","text":"A. <header> is semantic, while <div> is non-semantic"},{"key":"B","text":"B. <header> is inline, while <div> is block"},{"key":"C","text":"C. <header> only holds text, while <div> holds media"},{"key":"D","text":"D. <header> requires CSS, while <div> does not"}],"correctKey":"A","answerText":"Answer: A. <header> is semantic, while <div> is non-semantic"},{"number":16,"question":"16. What is the main idea behind using <thead>, <tbody>, and <tfoot> instead of using only <tr> elements?","options":[{"key":"A","text":"A. They automatically add colours and borders to different table rows"},{"key":"B","text":"B. They divide a table into meaningful sections for better organization"},{"key":"C","text":"C. They reduce the number of cells required in a table"},{"key":"D","text":"D. They convert a table into an interactive form"}],"correctKey":"B","answerText":"Answer: B. They divide a table into meaningful sections for better organization"},{"number":17,"question":"17. How does the placeholder attribute relate to helping users in an HTML form?","options":[{"key":"A","text":"A. It automatically fills the input field with permanent data"},{"key":"B","text":"B. It prevents the user from modifying the input field"},{"key":"C","text":"C. It validates the input against a specified pattern"},{"key":"D","text":"D. It displays a hint inside an input field until the user enters data"}],"correctKey":"D","answerText":"Answer: D. It displays a hint inside an input field until the user enters data"},{"number":18,"question":"18. How does type=\"date\"relate to improving the user experience compared to a plain text input?","options":[{"key":"A","text":"A. It allows users to enter only numbers without selecting a date"},{"key":"B","text":"B. It automatically submits the form after a date is selected"},{"key":"C","text":"C. It provides a date-selection interface and helps users enter a valid date"},{"key":"D","text":"D. It stores the selected date permanently in the browser"}],"correctKey":"C","answerText":"Answer: C. It provides a date-selection interface and helps users enter a valid date"},{"number":19,"question":"19. How does the controls attribute relate to the usability of <audio> and<video> elements?","options":[{"key":"A","text":"A. It provides built-in controls such as play, pause, and volume"},{"key":"B","text":"B. It automatically downloads the media file to the user's device"},{"key":"C","text":"C. It converts the media file into a different format"},{"key":"D","text":"D. It prevents the media from being played more than once"}],"correctKey":"A","answerText":"Answer: A. It provides built-in controls such as play, pause, and volume"},{"number":20,"question":"20. How does the <video> tag differ from the <iframe> tag for embedding media?","options":[{"key":"A","text":"A. <video> embeds external links, while <iframe> plays local files"},{"key":"B","text":"B. <video> plays local files, while <iframe> embeds external content"},{"key":"C","text":"C. Both tags function identically in all browsers"},{"key":"D","text":"D. <video> requires JavaScript, while <iframe> does not"}],"correctKey":"B","answerText":"Answer: B. <video> plays local files, while <iframe> embeds external content"}]},{"id":"module-3","label":"Module 3","title":"MODULE 3","questions":[{"number":1,"question":"1. What is meant by the box model in CSS?","options":[{"key":"A","text":"A. A method of arranging elements only in rows"},{"key":"B","text":"B. A model that describes an element in terms of content, padding, border, and margin"},{"key":"C","text":"C. A method of applying animations to elements"},{"key":"D","text":"D. A technique for creating tables"}],"correctKey":"B","answerText":"Answer: B. A model that describes an element in terms of content, padding, border and margin"},{"number":2,"question":"2. How does the display property relate to the layout behaviour of an HTML element?","options":[{"key":"A","text":"A. It changes the content of the element"},{"key":"B","text":"B. It controls how an element is displayed and participates in the layout"},{"key":"C","text":"C. It changes the URL of the webpage"},{"key":"D","text":"D. It adds multimedia content to the element"}],"correctKey":"B","answerText":"Answer: B. It controls how an element is displayed and participates in the layout"},{"number":3,"question":"3. What is the main idea of using CSS selectors?","options":[{"key":"A","text":"A. To select HTML elements to which CSS rules should be applied"},{"key":"B","text":"B. To create HTML documents"},{"key":"C","text":"C. To connect a webpage to a web server"},{"key":"D","text":"D. To store webpage data"}],"correctKey":"A","answerText":"Answer: A. To select HTML elements to which CSS rules should be applied"},{"number":4,"question":"4. What is the main idea of using CSS transitions on web elements?","options":[{"key":"A","text":"A. Smooth property change"},{"key":"B","text":"B. HTML validation"},{"key":"C","text":"C. Image storage"},{"key":"D","text":"D. Page linking"}],"correctKey":"A","answerText":"Answer: A. Smooth property change"},{"number":5,"question":"5. How does CSS Grid compare to Flexbox in layout dimensions?","options":[{"key":"A","text":"A. Grid is two-dimensional, while flexbox is one-dimensional"},{"key":"B","text":"B. Grid is used for text, while Flexbox is used for images"},{"key":"C","text":"C. Grid requires JavaScript, while Flexbox does not"},{"key":"D","text":"D. There is no difference"}],"correctKey":"A","answerText":"Answer: A. Grid is two-dimensional, while flexbox is one-dimensional"},{"number":6,"question":"6. What is the main idea of applying a hover effect to an element?","options":[{"key":"A","text":"A. The element is deleted"},{"key":"B","text":"B. The webpage is reloaded"},{"key":"C","text":"C. Its appearance can change when the pointer moves over it"},{"key":"D","text":"D. The browser closes"}],"correctKey":"C","answerText":"Answer: C. Its appearance can change when the pointer moves over it"},{"number":7,"question":"7. How does the padding property relate to element spacing in the CSS box model?","options":[{"key":"A","text":"A. It creates space outside the element’s border"},{"key":"B","text":"B. It adds space inside the element between the content and the border"},{"key":"C","text":"C. It defines the gap between two flex items"},{"key":"D","text":"D. It changes the size of the font inside an element"}],"correctKey":"B","answerText":"Answer: B. It adds space inside the element between the content and the border"},{"number":8,"question":"8. How do CSS transitions improve user interaction on a webpage?","options":[{"key":"A","text":"A. By animating property changes smoothly over time"},{"key":"B","text":"B. By creating dynamic HTML elements on click"},{"key":"C","text":"C. By fetching interactive data from a database"},{"key":"D","text":"D. By speeding up stylesheet download times"}],"correctKey":"A","answerText":"Answer: A. By animating property changes smoothly over time"},{"number":9,"question":"9. What is the main idea of using the # symbol in a CSS selector rule?","options":[{"key":"A","text":"A. To select all elements of a specific class"},{"key":"B","text":"B. To target a single element with a specific unique ID"},{"key":"C","text":"C. To select all elements across the entire document"},{"key":"D","text":"D. To define a media query"}],"correctKey":"B","answerText":"Answer: B. To target a single element with a specific unique ID"},{"number":10,"question":"10. What is the main idea of using a CSS media query in web design?","options":[{"key":"A","text":"A. To embed audio and video in a webpage"},{"key":"B","text":"B. To link an external CSS file to an HTML document"},{"key":"C","text":"C. To define animations for HTML element"},{"key":"D","text":"D. To apply different styles based on the screen size or device type"}],"correctKey":"D","answerText":"Answer: D. To apply different styles based on the screen size or device type"},{"number":11,"question":"11. How would you apply the same CSS style to all paragraphs on a webpage?","options":[{"key":"A","text":"A. Use the p selector"},{"key":"B","text":"B. Use the paragraph property"},{"key":"C","text":"C. Use the <style> attribute"},{"key":"D","text":"D. Use the text selector"}],"correctKey":"A","answerText":"Answer: A. Use the p selector"},{"number":12,"question":"12. What approach would you use to make a webpage look good on both mobile and desktop screens?","options":[{"key":"A","text":"A. Create two separate HTML files, one for mobile and one for desktop"},{"key":"B","text":"B. Use the <meta> tag to switch between mobile and desktop views"},{"key":"C","text":"C. Use @media queries in CSS to apply different styles based on screen width"},{"key":"D","text":"D. Use display:none to hide the elements on smaller screens"}],"correctKey":"C","answerText":"Answer: C. Use @media queries in CSS to apply different styles based on screen width"},{"number":13,"question":"13. What approach would you use to arrange a set of navigation links horizontally using CSS?","options":[{"key":"A","text":"A. Set display:block on the container element"},{"key":"B","text":"B. Set display:flex on the container element"},{"key":"C","text":"C. Set display:inline on the container element"},{"key":"D","text":"D. Set display:grid on each individual link"}],"correctKey":"B","answerText":"Answer: B. Set display:flex on the container element"},{"number":14,"question":"14. How would you change the text color of a heading to blue using CSS?","options":[{"key":"A","text":"A. Set background-color: blue; for the heading"},{"key":"B","text":"B. Set color: blue; for the heading"},{"key":"C","text":"C. Set text-style: blue; for the heading"},{"key":"D","text":"D. Set font-color: blue; for the heading"}],"correctKey":"B","answerText":"Answer: B. Set color: blue; for the heading"},{"number":15,"question":"15. How would you create a thin solid border around a <div> element?","options":[{"key":"A","text":"A. Use border: 1px solid;"},{"key":"B","text":"B. Use outline: 1px solid;"},{"key":"C","text":"C. Use box: 1px solid;"},{"key":"D","text":"D. Use edge: 1px solid;"}],"correctKey":"A","answerText":"Answer: A. Use border: 1px solid;"},{"number":16,"question":"16. What approach would you use to link an external CSS file named style.css to an HTML document?","options":[{"key":"A","text":"A. <style src=\"style.css\">"},{"key":"B","text":"B. <csshref=\"style.css\">"},{"key":"C","text":"C. <link rel=\"stylesheet\" href=\"style.css\">"},{"key":"D","text":"D. <script src=\"style.css\"><\/script>"}],"correctKey":"C","answerText":"Answer: C. <link rel=\"stylesheet\" href=\"style.css\">"},{"number":17,"question":"17. How would you create three equal-width columns using CSS Grid?","options":[{"key":"A","text":"A. Set flex-direction: column;"},{"key":"B","text":"B. Set grid-template-rows: repeat(3, 1fr);"},{"key":"C","text":"C. Set justify-content: space-betweeen;"},{"key":"D","text":"D. Set grid-template-columns: repeat(3, 1fr);"}],"correctKey":"D","answerText":"Answer: D. Set grid-template-columns: repeat(3, 1fr);"},{"number":18,"question":"18. What approach would you use to keep a navigation bar fixed at the top while scrolling?","options":[{"key":"A","text":"A. Apply position: static; to the navigation bar"},{"key":"B","text":"B. Apply position: fixed; to the navigation bar"},{"key":"C","text":"C. Apply display: inline; to the navigation bar"},{"key":"D","text":"D. Apply position: relative; without any additional positioning"}],"correctKey":"B","answerText":"Answer: B. Apply position: fixed; to the navigation bar"},{"number":19,"question":"19. What approach would you use to apply reusable styles across an entire website?","options":[{"key":"A","text":"A. Embed internal <style> tags in every HTML file"},{"key":"B","text":"B. Write inline style attributes on individual elements"},{"key":"C","text":"C. Link an external CSS file using the <link> tag"},{"key":"D","text":"D. Copy identical CSS blocks into each page <body>"}],"correctKey":"C","answerText":"Answer: C. Link an external CSS file using the <link> tag"},{"number":20,"question":"20. How would you use box-shadow and border-radius to style a card component?","options":[{"key":"A","text":"A. Use border-radius for shadows and box-shadow for corners"},{"key":"B","text":"B. Use border-radius to round corners and box-shadow for depth"},{"key":"C","text":"C. Use box-shadow for width and border-radius for height"},{"key":"D","text":"D. Both properties perform the identical styling function"}],"correctKey":"B","answerText":"Answer: B. Use border-radius to round corners and box-shadow for depth"}]},{"id":"module-4","label":"Module 4","title":"MODULE 4","questions":[{"number":1,"question":"1. How would you store a student's age in JavaScript?","options":[{"key":"A","text":"A. let age = “20”;"},{"key":"B","text":"B. let age = 20;"},{"key":"C","text":"C. let student = age;"},{"key":"D","text":"D. age = true;"}],"correctKey":"B","answerText":"Answer: B. let age = 20;"},{"number":2,"question":"2. What approach would you use to store the names of 5 students together in JavaScript?","options":[{"key":"A","text":"A. Store them in an array"},{"key":"B","text":"B. Store them in five separate operators"},{"key":"C","text":"C. Store them in a single Boolean value"},{"key":"D","text":"D. Store them inside an event"}],"correctKey":"A","answerText":"Answer: A. Store them in an array"},{"number":3,"question":"3. What approach would you use to display \"Pass\" only when a student's mark is 40 or above?","options":[{"key":"A","text":"A. Use an if statement with a suitable condition"},{"key":"B","text":"B. Use an array to store the result"},{"key":"C","text":"C. Use an object to compare the marks"},{"key":"D","text":"D. Use a function without any condition"}],"correctKey":"A","answerText":"Answer: A. Use an if statement with a suitable condition"},{"number":4,"question":"4. How would you run JavaScript code automatically after a webpage loads?","options":[{"key":"A","text":"A. Use the onclick event"},{"key":"B","text":"B. Use the onchange event"},{"key":"C","text":"C. Use the onsubmit event"},{"key":"D","text":"D. Use the onload event"}],"correctKey":"D","answerText":"Answer: D. Use the onload event"},{"number":5,"question":"5. How would you access the first element of an array named students in JavaScript?","options":[{"key":"A","text":"A. students(1)"},{"key":"B","text":"B. students.first"},{"key":"C","text":"C. students[0]"},{"key":"D","text":"D. students{0}"}],"correctKey":"C","answerText":"Answer: C. students[0]"},{"number":6,"question":"6. How would you use a JavaScript operator to calculate the total of two numbers?","options":[{"key":"A","text":"A. Use the - operator"},{"key":"B","text":"B. Use the + operator"},{"key":"C","text":"C. Use the * operator"},{"key":"D","text":"D. Use the / operator"}],"correctKey":"B","answerText":"Answer: B. Use the + operator"},{"number":7,"question":"7. How would you verify in JavaScript that a required input field is not empty?","options":[{"key":"A","text":"A. Rely solely on HTML required validation"},{"key":"B","text":"B. Check if the input value === \"\" before submission"},{"key":"C","text":"C. Check if the element has CSS error classes applied"},{"key":"D","text":"D. Iterate through all form child nodes using a for loop"}],"correctKey":"B","answerText":"Answer: B. Check if the input value === \"\" before submission"},{"number":8,"question":"8. How would you store a user's name in JavaScript for later use?","options":[{"key":"A","text":"A. By using a <input> tag in HTML"},{"key":"B","text":"B. By writing the name directly inside a <script> tag without any variable"},{"key":"C","text":"C. By declaring a variable using let or var and assigning the name to it"},{"key":"D","text":"D. By using a CSS property to store the value"}],"correctKey":"C","answerText":"Answer: C. By declaring a variable using let or var and assigning the name to it"},{"number":9,"question":"9. How would you use a JavaScript function to prevent code repetition?","options":[{"key":"A","text":"A. Place reusable logic inside a <style> block"},{"key":"B","text":"B. Run an infinite for loop across the script"},{"key":"C","text":"C. Duplicate the statement block across handlers"},{"key":"D","text":"D. Declare a function and invoke it whenever needed"}],"correctKey":"D","answerText":"Answer: D. Declare a function and invoke it whenever needed"},{"number":10,"question":"10. What approach would you use to access an HTML element by its id using JavaScript?","options":[{"key":"A","text":"A. document.getElement(\"id\")"},{"key":"B","text":"B. document.querySelector(\"elementName\")"},{"key":"C","text":"C. document.getElementById(\"id\")"},{"key":"D","text":"D. document.findElement(\"id\")"}],"correctKey":"C","answerText":"Answer: C. document.getElementById(\"id\")"},{"number":11,"question":"11. How would you use a JavaScript object to store a student's name, age, and department as related information?","options":[{"key":"A","text":"A. Create a separate function for each character of the student's name"},{"key":"B","text":"B. Create an object with name, age, and department as properties"},{"key":"C","text":"C. Store all information in a single arithmetic expression"},{"key":"D","text":"D. Store the information as CSS selector values"}],"correctKey":"B","answerText":"Answer: B. Create an object with name, age, and department as properties"},{"number":12,"question":"12. How would you use AJAX to fetch server data asynchronously?","options":[{"key":"A","text":"A. Submit a <form> using method=”get”"},{"key":"B","text":"B. Send background requests using fetch() or XMLHttpRequest"},{"key":"C","text":"C. Refresh the document using a <meta> refresh tag"},{"key":"D","text":"D. Embed raw JSON data directly inside the HTML markup"}],"correctKey":"B","answerText":"Answer: B. Send background requests using fetch() or XMLHttpRequest"},{"number":13,"question":"13. What approach would you use to read a property from a JSON string in JavaScript?","options":[{"key":"A","text":"A. Parse the string using JSON.parse() and access properties via dot notation"},{"key":"B","text":"B. Convert the payload into an array using JSON.stringify()"},{"key":"C","text":"C. Retrieve the string value using document.getElementById()"},{"key":"D","text":"D. Traverse the raw string directly using a while loop"}],"correctKey":"A","answerText":"Answer: A. Parse the string using JSON.parse() and access properties via dot notation"},{"number":14,"question":"14. What approach would you use to protect a webpage from Cross Site Scripting (XSS)?","options":[{"key":"A","text":"A. Apply strict CSS styling on all input fields"},{"key":"B","text":"B. Sanitize and escape all user input before rendering"},{"key":"C","text":"C. Increase the number of hidden form input tags"},{"key":"D","text":"D. Disable client-side JavaScript across the browser"}],"correctKey":"B","answerText":"Answer: B. Sanitize and escape all user input before rendering"},{"number":15,"question":"15. How would you handle different URL requests in Node.js?","options":[{"key":"A","text":"A. Create separate HTML static files for every URL path"},{"key":"B","text":"B. Redirect client browsers using CSS class rules"},{"key":"C","text":"C. Define route handlers for specific paths using Express"},{"key":"D","text":"D. Inspect the active browser URL using document.getElementById()"}],"correctKey":"C","answerText":"Answer: C. Define route handlers for specific paths using Express"},{"number":16,"question":"16. What approach would you use to convert a JavaScript object into a JSON string to send it to a server?","options":[{"key":"A","text":"A. Use JSON.parse() to convert the object into a string"},{"key":"B","text":"B. Use toString() method directly on the object"},{"key":"C","text":"C. Use document.write() to output the object as a string"},{"key":"D","text":"D. Use JSON.stringify() to convert the object into a JSON string"}],"correctKey":"D","answerText":"Answer: D. Use JSON.stringify() to convert the object into a JSON string"},{"number":17,"question":"17. What approach would you use to prevent Cross-Site Request Forgery (CSRF)?","options":[{"key":"A","text":"A. Add hidden dummy fields inside the form"},{"key":"B","text":"B. Disable form submission handlers using JavaScript"},{"key":"C","text":"C. Validate unique CSRF tokens on each submission"},{"key":"D","text":"D. Restrict form styling using custom CSS rules"}],"correctKey":"C","answerText":"Answer: C. Validate unique CSRF tokens on each submission"},{"number":18,"question":"18. How would you add a new item to an HTML list using DOM manipulation?","options":[{"key":"A","text":"A. Insert raw list text using the CSS content property"},{"key":"B","text":"B. B.Replace the inner HTML of the entire list node"},{"key":"C","text":"C. Create an <li> with createElement() and append it via appendChild()"},{"key":"D","text":"D. Create an <li> with createElement() and append it via appendChild()"}],"correctKey":"C","answerText":"Answer: C. Create an <li> with createElement() and append it via appendChild()"},{"number":19,"question":"19. How would you fetch server data using AJAX without blocking user interactions?","options":[{"key":"A","text":"A. Send asynchronous background requests without reloading the page"},{"key":"B","text":"B. Trigger a page reload before dispatching each request"},{"key":"C","text":"C. Replace the active document with a blank HTML response"},{"key":"D","text":"D. Cache response payloads exclusively inside CSS stylesheets"}],"correctKey":"A","answerText":"Answer: A. Send asynchronous background requests without reloading the page"},{"number":20,"question":"20. What approach would you use to reduce the risk of a malicious website submitting an unauthorized request using a user's active session?","options":[{"key":"A","text":"A. Use appropriate CSRF protection for the submitted request"},{"key":"B","text":"B. Use CSS Grid for the form layout"},{"key":"C","text":"C. Use an array to store the user's session"},{"key":"D","text":"D. Use a JavaScript hover effect on the submit button"}],"correctKey":"A","answerText":"Answer: A. Use appropriate CSRF protection for the submitted request"}]},{"id":"module-5","label":"Module 5","title":"MODULE 5","questions":[{"number":1,"question":"1. How would you use Azure App Service to make an HTML/CSS/JavaScript website available on the Internet?","options":[{"key":"A","text":"A. Create an Azure Storage container without uploading files"},{"key":"B","text":"B. Create an Azure Function without any code"},{"key":"C","text":"C. Create an Azure DevOps project without a repository"},{"key":"D","text":"D. Create a Web App and deploy the website files to it"}],"correctKey":"D","answerText":"Answer: D. Create a Web App and deploy the website files to it"},{"number":2,"question":"2. What approach would you use to deploy a static website using Azure Static Web Apps?","options":[{"key":"A","text":"A. Install the website on a local computer only"},{"key":"B","text":"B. Connect the website source code and deploy it through Static Web Apps"},{"key":"C","text":"C. Create a virtual machine and manually install a browser"},{"key":"D","text":"D. Store the HTML files only in an email account"}],"correctKey":"B","answerText":"Answer: B. Connect the website source code and deploy it through Static Web Apps"},{"number":3,"question":"3. How would you use Azure Functions in a web application?","options":[{"key":"A","text":"A. Store static multimedia assets"},{"key":"B","text":"B. Manage user identity and passwords"},{"key":"C","text":"C. Run serverless code in response to events"},{"key":"D","text":"D. Render frontend UI styling"}],"correctKey":"C","answerText":"Answer: C. Run serverless code in response to events"},{"number":4,"question":"4. What approach would you use to deploy website changes automatically?","options":[{"key":"A","text":"A. Configure a CI/CD pipeline"},{"key":"B","text":"B. Download and copy files manually"},{"key":"C","text":"C. Restart client web browsers"},{"key":"D","text":"D. Rewrite source markup on the live host"}],"correctKey":"A","answerText":"Answer: A. Configure a CI/CD pipeline"},{"number":5,"question":"5. How would you use Azure DevOps Pipelines to automate website deployment?","options":[{"key":"A","text":"A. Use the pipeline only to write HTML code"},{"key":"B","text":"B. Use the pipeline to replace the web browser"},{"key":"C","text":"C. Use the pipeline only to store images"},{"key":"D","text":"D. Configure a pipeline to build and deploy the website"}],"correctKey":"D","answerText":"Answer: D. Configure a pipeline to build and deploy the website"},{"number":6,"question":"6. How would you use Azure CDN to improve website performance?","options":[{"key":"A","text":"A. Host the web database on edge nodes"},{"key":"B","text":"B. Cache static content on edge servers close to users"},{"key":"C","text":"C. Manage user authentication tokens"},{"key":"D","text":"D. Speed up server-side script compilation"}],"correctKey":"B","answerText":"Answer: B. Cache static content on edge servers close to users"},{"number":7,"question":"7. What approach would you use to store uploaded files from a web application on Azure?","options":[{"key":"A","text":"A. Store the files inside the Azure App Service itself"},{"key":"B","text":"B. Use Azure Blob Storage to store and manage uploaded files"},{"key":"C","text":"C. Use Azure Functions to permanently hold the uploaded files"},{"key":"D","text":"D. Use Azure DevOps to archive the uploaded files"}],"correctKey":"B","answerText":"Answer: B. Use Azure Blob Storage to store and manage uploaded files"},{"number":8,"question":"8. How would you use Azure DevOps Pipelines to manage application deployments?","options":[{"key":"A","text":"A. Design interactive website UI layouts"},{"key":"B","text":"B. Maintain regular SQL database backups"},{"key":"C","text":"C. Monitor real-time active user sessions"},{"key":"D","text":"D. Automate build, test, and release on every code commit"}],"correctKey":"D","answerText":"Answer: D. Automate build, test, and release on every code commit"},{"number":9,"question":"9. What approach would you use to serve web media files from Azure Storage?","options":[{"key":"A","text":"A. Store files in Blob Storage and reference their public URLs"},{"key":"B","text":"B. Hardcode binary media data into JavaScript files"},{"key":"C","text":"C. Push media files directly to the Azure DevOps repo"},{"key":"D","text":"D. Use Azure Functions to generate media on demand"}],"correctKey":"A","answerText":"Answer: A. Store files in Blob Storage and reference their public URLs"},{"number":10,"question":"10. What approach would you use to make frequently accessed website content available efficiently to users through Azure?","options":[{"key":"A","text":"A. Use Azure Functions to create every webpage"},{"key":"B","text":"B. Use Azure CDN to cache and deliver content"},{"key":"C","text":"C. Use Azure DevOps to replace the browser"},{"key":"D","text":"D. Use Azure Storage only for executing JavaScript"}],"correctKey":"B","answerText":"Answer: B. Use Azure CDN to cache and deliver content"},{"number":11,"question":"11. What approach would you use to deploy a site to Azure Static Web Apps via GitHub?","options":[{"key":"A","text":"A. Upload files manually via the Azure portal"},{"key":"B","text":"B. Connect the repository to trigger automated deployments on push"},{"key":"C","text":"C. Serve markup directly from Azure Function handlers"},{"key":"D","text":"D. Store HTML source code in Azure SQL Database"}],"correctKey":"B","answerText":"Answer: B. Connect the repository to trigger automated deployments on push"},{"number":12,"question":"12. How would you manage environment configurations in Azure App Service?","options":[{"key":"A","text":"A. Hardcode sensitive values inside client JavaScript"},{"key":"B","text":"B. Save environment settings in Azure Blob Storage"},{"key":"C","text":"C. Store environment variables in App Service Application Settings"},{"key":"D","text":"D. Create dedicated HTML files per deployment environment"}],"correctKey":"C","answerText":"Answer: C. Store environment variables in App Service Application Settings"},{"number":13,"question":"13. How would you architect a serverless web application using Azure cloud services?","options":[{"key":"A","text":"A. Static Web Apps for UI, Functions for API, Blob Storage for media"},{"key":"B","text":"B. Storage for UI, Static Web Apps for API, Functions for media"},{"key":"C","text":"C. Functions for UI, Storage for API, Static Web Apps for media"},{"key":"D","text":"D. Azure CDN exclusively for UI, API endpoints, and storage"}],"correctKey":"A","answerText":"Answer: A. Static Web Apps for UI, Functions for API, Blob Storage for media"},{"number":14,"question":"14. What approach would you use to reduce latency for a global Azure-hosted website?","options":[{"key":"A","text":"A. Scale up the App Service compute instance size"},{"key":"B","text":"B. Include additional client-side script bundles"},{"key":"C","text":"C. Recompress project files before each build pipeline"},{"key":"D","text":"D. Cache static assets across edge servers using Azure CDN"}],"correctKey":"D","answerText":"Answer: D. Cache static assets across edge servers using Azure CDN"},{"number":15,"question":"15. How would you use Azure DevOps Pipelines to revert a failed release?","options":[{"key":"A","text":"A. Delete and recreate the Azure resource group"},{"key":"B","text":"B. Manually upload past source builds to Blob Storage"},{"key":"C","text":"C. Redeploy the last stable build from the pipeline history"},{"key":"D","text":"D. Configure Azure CDN to permanently lock previous cache files"}],"correctKey":"C","answerText":"Answer: C. Redeploy the last stable build from the pipeline history"},{"number":16,"question":"16. What approach would you use to track live performance metrics of an App Service app?","options":[{"key":"A","text":"A. Inspect rendered page source in the browser"},{"key":"B","text":"B. Enable Azure Monitor and Application Insights"},{"key":"C","text":"C. Review storage container download metrics"},{"key":"D","text":"D. Inspect completed CI/CD build terminal logs"}],"correctKey":"B","answerText":"Answer: B. Enable Azure Monitor and Application Insights"},{"number":17,"question":"17. What approach would you use to secure an Azure Function HTTP endpoint?","options":[{"key":"A","text":"A. Add verification conditions inside HTML template tags"},{"key":"B","text":"B. Obfuscate the function URL inside CSS stylesheets"},{"key":"C","text":"C. Enforce Function access keys or Azure AD authentication"},{"key":"D","text":"D. Route traffic through Azure CDN with caching disabled"}],"correctKey":"C","answerText":"Answer: C. Enforce Function access keys or Azure AD authentication"},{"number":18,"question":"18. What would you do if a website needs both file storage and faster delivery of frequently accessed content?","options":[{"key":"A","text":"A. Use Azure Storage for files and Azure CDN for content delivery"},{"key":"B","text":"B. Use Azure Functions for file storage and App Service for caching"},{"key":"C","text":"C. Use Azure DevOps for file storage and Functions for caching"},{"key":"D","text":"D. Use Static Web Apps for storing all files and HTML tables for delivery"}],"correctKey":"A","answerText":"Answer: A. Use Azure Storage for files and Azure CDN for content delivery"},{"number":19,"question":"19. How would you run backend tasks in a serverless Azure environment?","options":[{"key":"A","text":"A. Provision dedicated virtual server instances manuall"},{"key":"B","text":"B. Trigger Azure Functions on demand without managing servers"},{"key":"C","text":"C. Bundle backend processing scripts into frontend static bundles"},{"key":"D","text":"D. Execute database queries directly inside client browsers"}],"correctKey":"B","answerText":"Answer: B. Trigger Azure Functions on demand without managing servers"},{"number":20,"question":"20. How does Azure Static Web Apps differ from Azure App Service?","options":[{"key":"A","text":"A. Static Web Apps supports server runtimes, while App Service does not"},{"key":"B","text":"B. Static Web Apps is tailored for static UI, while App Service runs full backend stacks"},{"key":"C","text":"C. Both services provide identical serverless hosting capabilities"},{"key":"D","text":"D. Static Web Apps requires manual VM configuration"}],"correctKey":"B","answerText":"Answer: B. Static Web Apps is tailored for static UI, while App Service runs full backend stacks"}]}];
-      let activeModuleIndex = 0;
-      const answersByModule = {};
-      const scoreVisibleByModule = {};
+    const QUIZ_MODULES = [{"id":"module-1","tabLabel":"Module 1","moduleHeader":"MODULE 1","moduleTitle":"INTRODUCTION TO CLOUD SECURITY","sectionSubtitle":"Objective Type Questions (1 marks)","questions":[{"id":1,"questionText":"1. What is Identity and Access Management (IAM)?","options":[{"key":"A","label":"A) Data Backup","fullText":"A) Data Backup"},{"key":"B","label":"B) Identity Verification and Access Control","fullText":"B) Identity Verification and Access Control"},{"key":"C","label":"C) Data Compression","fullText":"C) Data Compression"},{"key":"D","label":"D) Network Expansion","fullText":"D) Network Expansion"}],"correctKey":"B","exactAnswerLine":"Answer: B) Identity Verification and Access Control"},{"id":2,"questionText":"2. Which Azure service is used to manage user identities and authentication?","options":[{"key":"A","label":"A) Azure Backup","fullText":"A) Azure Backup"},{"key":"B","label":"B) Azure Monitor","fullText":"B) Azure Monitor"},{"key":"C","label":"C) Microsoft Entra ID","fullText":"C) Microsoft Entra ID"},{"key":"D","label":"D) Azure Site Recovery","fullText":"D) Azure Site Recovery"}],"correctKey":"C","exactAnswerLine":"Answer: C) Microsoft Entra ID"},{"id":3,"questionText":"3. What is the security technique that converts readable data into an unreadable format?","options":[{"key":"A","label":"A) Authentication","fullText":"A) Authentication"},{"key":"B","label":"B) Encryption","fullText":"B) Encryption"},{"key":"C","label":"C) Monitoring","fullText":"C) Monitoring"},{"key":"D","label":"D) Auditing","fullText":"D) Auditing"}],"correctKey":"B","exactAnswerLine":"Answer: B) Encryption"},{"id":4,"questionText":"4. Which entity is responsible for managing physical servers in Azure under the Shared Responsibility Model?","options":[{"key":"A","label":"A) Customer","fullText":"A) Customer"},{"key":"B","label":"B) End User","fullText":"B) End User"},{"key":"C","label":"C) Microsoft Azure","fullText":"C) Microsoft Azure"},{"key":"D","label":"D) Application Developer","fullText":"D) Application Developer"}],"correctKey":"C","exactAnswerLine":"Answer: C) Microsoft Azure"},{"id":5,"questionText":"5. Which data protection regulation is designed to safeguard the personal data and privacy of individuals in the European Union (EU)?","options":[{"key":"A","label":"A) HIPAA","fullText":"A) HIPAA"},{"key":"B","label":"B) PCI-DSS","fullText":"B) PCI-DSS"},{"key":"C","label":"C) GDPR","fullText":"C) GDPR"},{"key":"D","label":"D) ISO 9001","fullText":"D) ISO 9001"}],"correctKey":"C","exactAnswerLine":"Answer: C) GDPR"},{"id":6,"questionText":"6. Which cloud service model is fully managed by the cloud provider?","options":[{"key":"A","label":"A) IaaS","fullText":"A) IaaS"},{"key":"B","label":"B) PaaS","fullText":"B) PaaS"},{"key":"C","label":"C) SaaS","fullText":"C) SaaS"},{"key":"D","label":"D) Hybrid Cloud","fullText":"D) Hybrid Cloud"}],"correctKey":"C","exactAnswerLine":"Answer: C) SaaS"},{"id":7,"questionText":"7. Which entity is responsible for managing user accounts and passwords in Azure?","options":[{"key":"A","label":"A) Microsoft Azure","fullText":"A) Microsoft Azure"},{"key":"B","label":"B) Hardware Vendor","fullText":"B) Hardware Vendor"},{"key":"C","label":"C) Customer Organization","fullText":"C) Customer Organization"},{"key":"D","label":"D) Internet Service Provider","fullText":"D) Internet Service Provider"}],"correctKey":"C","exactAnswerLine":"Answer: C) Customer Organization"},{"id":8,"questionText":"8. Which compliance standard is related to Information Security Management Systems (ISMS)?","options":[{"key":"A","label":"A) ISO 27001","fullText":"A) ISO 27001"},{"key":"B","label":"B) ISO 9001","fullText":"B) ISO 9001"},{"key":"C","label":"C) GDPR","fullText":"C) GDPR"},{"key":"D","label":"D) HIPAA","fullText":"D) HIPAA"}],"correctKey":"A","exactAnswerLine":"Answer: A) ISO 27001"},{"id":9,"questionText":"9. What is cloud security?","options":[{"key":"A","label":"A) Managing cloud service costs","fullText":"A) Managing cloud service costs"},{"key":"B","label":"B) Protecting cloud data and resources from threats","fullText":"B) Protecting cloud data and resources from threats"},{"key":"C","label":"C) Developing software applications","fullText":"C) Developing software applications"},{"key":"D","label":"D) Increasing internet speed","fullText":"D) Increasing internet speed"}],"correctKey":"B","exactAnswerLine":"Answer: B) Protecting cloud data and resources from threats"},{"id":10,"questionText":"10. Which Azure service provides protection against DDoS attacks?","options":[{"key":"A","label":"A) Azure Backup","fullText":"A) Azure Backup"},{"key":"B","label":"B) Azure DDoS Protection","fullText":"B) Azure DDoS Protection"},{"key":"C","label":"C) Azure SQL Database","fullText":"C) Azure SQL Database"},{"key":"D","label":"D) Azure DevOps","fullText":"D) Azure DevOps"}],"correctKey":"B","exactAnswerLine":"Answer: B) Azure DDoS Protection"},{"id":11,"questionText":"11. What approach would you use to protect cloud resources from unauthorized access?","options":[{"key":"A","label":"A) Data compression","fullText":"A) Data compression"},{"key":"B","label":"B) Access control","fullText":"B) Access control"},{"key":"C","label":"C) File sharing","fullText":"C) File sharing"},{"key":"D","label":"D) Data duplication","fullText":"D) Data duplication"}],"correctKey":"B","exactAnswerLine":"Answer: B) Access control"},{"id":12,"questionText":"12. How would you protect a web application from a large number of malicious requests?","options":[{"key":"A","label":"A) Enable Azure DDoS Protection","fullText":"A) Enable Azure DDoS Protection"},{"key":"B","label":"B) Delete the application","fullText":"B) Delete the application"},{"key":"C","label":"C) Disable network security","fullText":"C) Disable network security"},{"key":"D","label":"D) Share the admin password","fullText":"D) Share the admin password"}],"correctKey":"A","exactAnswerLine":"Answer: A) Enable Azure DDoS Protection"},{"id":13,"questionText":"13. What action would you take if a storage account is accidentally made public?","options":[{"key":"A","label":"A) Increase storage capacity","fullText":"A) Increase storage capacity"},{"key":"B","label":"B) Disable public access","fullText":"B) Disable public access"},{"key":"C","label":"C) Create another subscription","fullText":"C) Create another subscription"},{"key":"D","label":"D) Ignore the issue","fullText":"D) Ignore the issue"}],"correctKey":"B","exactAnswerLine":"Answer: B) Disable public access"},{"id":14,"questionText":"14. What approach would you use to protect sensitive customer data from unauthorized access when it is stored in the cloud?","options":[{"key":"A","label":"A) Share it with all users","fullText":"A) Share it with all users"},{"key":"B","label":"B) Remove access controls","fullText":"B) Remove access controls"},{"key":"C","label":"C) Encrypt the data","fullText":"C) Encrypt the data"},{"key":"D","label":"D) Make the data public","fullText":"D) Make the data public"}],"correctKey":"C","exactAnswerLine":"Answer: C) Encrypt the data"},{"id":15,"questionText":"15. What would you do after detecting unusual login activity?","options":[{"key":"A","label":"A) Give the user more access","fullText":"A) Give the user more access"},{"key":"B","label":"B) Ignore the activity","fullText":"B) Ignore the activity"},{"key":"C","label":"C) Investigate and block suspicious access","fullText":"C) Investigate and block suspicious access"},{"key":"D","label":"D) Disable all security logs","fullText":"D) Disable all security logs"}],"correctKey":"C","exactAnswerLine":"Answer: C) Investigate and block suspicious access"},{"id":16,"questionText":"16. How would you secure an Azure virtual machine from unauthorized network traffic?","options":[{"key":"A","label":"A) By storing passwords in Azure Key Vault","fullText":"A) By storing passwords in Azure Key Vault"},{"key":"B","label":"B) By enabling Multi-Factor Authentication","fullText":"B) By enabling Multi-Factor Authentication"},{"key":"C","label":"C) By configuring a Network Security Group (NSG)","fullText":"C) By configuring a Network Security Group (NSG)"},{"key":"D","label":"D) By monitoring application performance","fullText":"D) By monitoring application performance"}],"correctKey":"C","exactAnswerLine":"Answer: C) By configuring a Network Security Group (NSG)"},{"id":17,"questionText":"17. What approach would you use to recover data after a cloud security incident?","options":[{"key":"A","label":"A) Delete all backups","fullText":"A) Delete all backups"},{"key":"B","label":"B) Use a backup copy","fullText":"B) Use a backup copy"},{"key":"C","label":"C) Disable recovery services","fullText":"C) Disable recovery services"},{"key":"D","label":"D) Remove the affected data","fullText":"D) Remove the affected data"}],"correctKey":"B","exactAnswerLine":"Answer: B) Use a backup copy"},{"id":18,"questionText":"18. What approach would you use to give a student access only to a specific cloud application?","options":[{"key":"A","label":"A) Full administrator access","fullText":"A) Full administrator access"},{"key":"B","label":"B) Access to all cloud resources","fullText":"B) Access to all cloud resources"},{"key":"C","label":"C) Only the required application access","fullText":"C) Only the required application access"},{"key":"D","label":"D) Access to all user accounts","fullText":"D) Access to all user accounts"}],"correctKey":"C","exactAnswerLine":"Answer: C) Only the required application access"},{"id":19,"questionText":"19. What approach would you use to support GDPR requirements when handling customer data?","options":[{"key":"A","label":"A) Collect unnecessary data","fullText":"A) Collect unnecessary data"},{"key":"B","label":"B) Share data publicly","fullText":"B) Share data publicly"},{"key":"C","label":"C) Protect personal data and collect only what is needed","fullText":"C) Protect personal data and collect only what is needed"},{"key":"D","label":"D) Keep all data without restrictions","fullText":"D) Keep all data without restrictions"}],"correctKey":"C","exactAnswerLine":"Answer: C) Protect personal data and collect only what is needed"},{"id":20,"questionText":"20. What would you do when an employee leaves the organization to prevent further access?","options":[{"key":"A","label":"A) Keep the account active","fullText":"A) Keep the account active"},{"key":"B","label":"B) Disable the user's access","fullText":"B) Disable the user's access"},{"key":"C","label":"C) Share the account with another employee","fullText":"C) Share the account with another employee"},{"key":"D","label":"D) Give the account administrator rights","fullText":"D) Give the account administrator rights"}],"correctKey":"B","exactAnswerLine":"Answer: B) Disable the user's access"}]},{"id":"module-2","tabLabel":"Module 2","moduleHeader":"MODULE 2","moduleTitle":"IDENTITY AND ACCESS MANAGEMENT IN AZURE","sectionSubtitle":"Objective Type Questions(1marks)","questions":[{"id":1,"questionText":"1. What is Microsoft Entra ID?","options":[{"key":"A","label":"A) Identity management service","fullText":"A) Identity management service"},{"key":"B","label":"B) Storage service","fullText":"B) Storage service"},{"key":"C","label":"C) Backup service","fullText":"C) Backup service"},{"key":"D","label":"D) Database service","fullText":"D) Database service"}],"correctKey":"A","exactAnswerLine":"Answer: A) Identity management service"},{"id":2,"questionText":"2. Which process verifies a user's identity?","options":[{"key":"A","label":"A) Azure storage","fullText":"A) Azure storage"},{"key":"B","label":"B) Authentication","fullText":"B) Authentication"},{"key":"C","label":"C) Encryption","fullText":"C) Encryption"},{"key":"D","label":"D) Monitoring","fullText":"D) Monitoring"}],"correctKey":"B","exactAnswerLine":"Answer: B) Authentication"},{"id":3,"questionText":"3. Which process decides what a user can access?","options":[{"key":"A","label":"A) Authentication","fullText":"A) Authentication"},{"key":"B","label":"B) Backup","fullText":"B) Backup"},{"key":"C","label":"C) Authorization","fullText":"C) Authorization"},{"key":"D","label":"D) Encryption","fullText":"D) Encryption"}],"correctKey":"C","exactAnswerLine":"Answer: C) Authorization"},{"id":4,"questionText":"4. Which Azure feature manages privileged administrator access?","options":[{"key":"A","label":"A) Azure Monitor","fullText":"A) Azure Monitor"},{"key":"B","label":"B) Azure Storage","fullText":"B) Azure Storage"},{"key":"C","label":"C) Privileged Identity Management (PIM)","fullText":"C) Privileged Identity Management (PIM)"},{"key":"D","label":"D) Azure Backup","fullText":"D) Azure Backup"}],"correctKey":"C","exactAnswerLine":"Answer: C) Privileged Identity Management (PIM)"},{"id":5,"questionText":"5. What is Single Sign-On (SSO)?","options":[{"key":"A","label":"A) Logging in once to access multiple applications","fullText":"A) Logging in once to access multiple applications"},{"key":"B","label":"B) Encrypting files","fullText":"B) Encrypting files"},{"key":"C","label":"C) Filtering network traffic","fullText":"C) Filtering network traffic"},{"key":"D","label":"D) Monitoring cloud resources","fullText":"D) Monitoring cloud resources"}],"correctKey":"A","exactAnswerLine":"Answer: A) Logging in once to access multiple applications"},{"id":6,"questionText":"6. Which of the following manages identities and access?","options":[{"key":"A","label":"A) Virtual machines","fullText":"A) Virtual machines"},{"key":"B","label":"B) Identity and Access Management (IAM)","fullText":"B) Identity and Access Management (IAM)"},{"key":"C","label":"C) Storage capacity","fullText":"C) Storage capacity"},{"key":"D","label":"D) Network cables","fullText":"D) Network cables"}],"correctKey":"B","exactAnswerLine":"Answer: B) Identity and Access Management (IAM)"},{"id":7,"questionText":"7. Which Azure feature assigns permissions through roles?","options":[{"key":"A","label":"A) Azure Monitor","fullText":"A) Azure Monitor"},{"key":"B","label":"B) Azure Backup","fullText":"B) Azure Backup"},{"key":"C","label":"C) Azure RBAC","fullText":"C) Azure RBAC"},{"key":"D","label":"D) Azure DNS","fullText":"D) Azure DNS"}],"correctKey":"C","exactAnswerLine":"Answer: C) Azure RBAC"},{"id":8,"questionText":"8. Which feature requires more than one verification method?","options":[{"key":"A","label":"A) SSO","fullText":"A) SSO"},{"key":"B","label":"B) RBAC","fullText":"B) RBAC"},{"key":"C","label":"C) PIM","fullText":"C) PIM"},{"key":"D","label":"D) MFA","fullText":"D) MFA"}],"correctKey":"D","exactAnswerLine":"Answer: D) MFA"},{"id":9,"questionText":"9. What is an Azure subscription?","options":[{"key":"A","label":"A) A user account","fullText":"A) A user account"},{"key":"B","label":"B) A resource and billing boundary","fullText":"B) A resource and billing boundary"},{"key":"C","label":"C) A virtual network","fullText":"C) A virtual network"},{"key":"D","label":"D) A storage disk","fullText":"D) A storage disk"}],"correctKey":"B","exactAnswerLine":"Answer: B) A resource and billing boundary"},{"id":10,"questionText":"10. What is an Azure Resource Group?","options":[{"key":"A","label":"A) A user directory","fullText":"A) A user directory"},{"key":"B","label":"B) A network protocol","fullText":"B) A network protocol"},{"key":"C","label":"C) A container for related resources","fullText":"C) A container for related resources"},{"key":"D","label":"D) A backup file","fullText":"D) A backup file"}],"correctKey":"C","exactAnswerLine":"Answer: C) A container for related resources"},{"id":11,"questionText":"11. What is the main idea of the Principle of Least Privilege?","options":[{"key":"A","label":"A) Give maximum permissions","fullText":"A) Give maximum permissions"},{"key":"B","label":"B) Give only required permissions","fullText":"B) Give only required permissions"},{"key":"C","label":"C) Give all users admin rights","fullText":"C) Give all users admin rights"},{"key":"D","label":"D) Remove all permissions","fullText":"D) Remove all permissions"}],"correctKey":"B","exactAnswerLine":"Answer: B) Give only required permissions"},{"id":12,"questionText":"12. How does authorization relate to access control in Azure?","options":[{"key":"A","label":"A) It verifies the user’s identity","fullText":"A) It verifies the user’s identity"},{"key":"B","label":"B) It decides allowed actions","fullText":"B) It decides allowed actions"},{"key":"C","label":"C) It encrypts data","fullText":"C) It encrypts data"},{"key":"D","label":"D) It creates backups","fullText":"D) It creates backups"}],"correctKey":"B","exactAnswerLine":"Answer: B) It decides allowed actions"},{"id":13,"questionText":"13. How does Conditional Access control access to cloud resources?","options":[{"key":"A","label":"A) It removes passwords","fullText":"A) It removes passwords"},{"key":"B","label":"B) It creates virtual machines","fullText":"B) It creates virtual machines"},{"key":"C","label":"C) It allows or blocks access based on conditions","fullText":"C) It allows or blocks access based on conditions"},{"key":"D","label":"D) It manages billing","fullText":"D) It manages billing"}],"correctKey":"C","exactAnswerLine":"Answer: C) It allows or blocks access based on conditions"},{"id":14,"questionText":"14. How does RBAC support the Principle of Least Privilege?","options":[{"key":"A","label":"A) By assigning only required role permissions","fullText":"A) By assigning only required role permissions"},{"key":"B","label":"B) By giving full admin access","fullText":"B) By giving full admin access"},{"key":"C","label":"C) By removing authentication","fullText":"C) By removing authentication"},{"key":"D","label":"D) By sharing passwords","fullText":"D) By sharing passwords"}],"correctKey":"A","exactAnswerLine":"Answer: A) By assigning only required role permissions"},{"id":15,"questionText":"15. What is the main purpose of PIM in Azure?","options":[{"key":"A","label":"A) Store backup data","fullText":"A) Store backup data"},{"key":"B","label":"B) Provide temporary privileged access","fullText":"B) Provide temporary privileged access"},{"key":"C","label":"C) Manage network traffic","fullText":"C) Manage network traffic"},{"key":"D","label":"D) Create subscriptions","fullText":"D) Create subscriptions"}],"correctKey":"B","exactAnswerLine":"Answer: B) Provide temporary privileged access"},{"id":16,"questionText":"16. How does authentication support IAM?","options":[{"key":"A","label":"A) It verifies the user's identity","fullText":"A) It verifies the user's identity"},{"key":"B","label":"B) It assigns storage capacity","fullText":"B) It assigns storage capacity"},{"key":"C","label":"C) It encrypts databases","fullText":"C) It encrypts databases"},{"key":"D","label":"D) It creates networks","fullText":"D) It creates networks"}],"correctKey":"A","exactAnswerLine":"Answer: A) It verifies the user's identity"},{"id":17,"questionText":"17. How does Conditional Access relate to the Zero Trust model?","options":[{"key":"A","label":"A) It trusts all internal requests","fullText":"A) It trusts all internal requests"},{"key":"B","label":"B) It disables MFA","fullText":"B) It disables MFA"},{"key":"C","label":"C) It verifies access before allowing it","fullText":"C) It verifies access before allowing it"},{"key":"D","label":"D) It allows every request","fullText":"D) It allows every request"}],"correctKey":"C","exactAnswerLine":"Answer: C) It verifies access before allowing it"},{"id":18,"questionText":"18. How does Microsoft Entra ID support identity management?","options":[{"key":"A","label":"A) It stores VM disks","fullText":"A) It stores VM disks"},{"key":"B","label":"B) It monitors bandwidth","fullText":"B) It monitors bandwidth"},{"key":"C","label":"C) It manages identities and authentication","fullText":"C) It manages identities and authentication"},{"key":"D","label":"D) It creates backups","fullText":"D) It creates backups"}],"correctKey":"C","exactAnswerLine":"Answer: C) It manages identities and authentication"},{"id":19,"questionText":"19. How does a Resource Group help manage Azure resources?","options":[{"key":"A","label":"A) It organizes related resources","fullText":"A) It organizes related resources"},{"key":"B","label":"B) It authenticates users","fullText":"B) It authenticates users"},{"key":"C","label":"C) It encrypts passwords","fullText":"C) It encrypts passwords"},{"key":"D","label":"D) It replaces a subscription","fullText":"D) It replaces a subscription"}],"correctKey":"A","exactAnswerLine":"Answer: A) It organizes related resources"},{"id":20,"questionText":"20. How does an Azure subscription support resource management?","options":[{"key":"A","label":"A) It stores only passwords","fullText":"A) It stores only passwords"},{"key":"B","label":"B) It provides a management and billing boundary","fullText":"B) It provides a management and billing boundary"},{"key":"C","label":"C) It replaces Microsoft Entra ID","fullText":"C) It replaces Microsoft Entra ID"},{"key":"D","label":"D) It works only as a firewall","fullText":"D) It works only as a firewall"}],"correctKey":"B","exactAnswerLine":"Answer: B) It provides a management and billing boundary"}]},{"id":"module-3","tabLabel":"Module 3","moduleHeader":"MODULE III","moduleTitle":"NETWORK SECURITY IN AZURE","sectionSubtitle":"Objective type questions (1 Marks)","questions":[{"id":1,"questionText":"1. What is the main purpose of an Azure VNet?","options":[{"key":"A","label":"A) Provide an isolated network","fullText":"A) Provide an isolated network"},{"key":"B","label":"B) Store backups","fullText":"B) Store backups"},{"key":"C","label":"C) Manage billing","fullText":"C) Manage billing"},{"key":"D","label":"D) Create user accounts","fullText":"D) Create user accounts"}],"correctKey":"A","exactAnswerLine":"Answer: A) Provide an isolated network"},{"id":2,"questionText":"2. What is the main role of Azure Firewall?","options":[{"key":"A","label":"A) Store files","fullText":"A) Store files"},{"key":"B","label":"B) Centralize network traffic control","fullText":"B) Centralize network traffic control"},{"key":"C","label":"C) Manage identities","fullText":"C) Manage identities"},{"key":"D","label":"D) Create databases","fullText":"D) Create databases"}],"correctKey":"B","exactAnswerLine":"Answer: B) Centralize network traffic control"},{"id":3,"questionText":"3. What is the main purpose of an NSG?","options":[{"key":"A","label":"A) Manage billing","fullText":"A) Manage billing"},{"key":"B","label":"B) Create users","fullText":"B) Create users"},{"key":"C","label":"C) Control network traffic with security rules","fullText":"C) Control network traffic with security rules"},{"key":"D","label":"D) Store backups","fullText":"D) Store backups"}],"correctKey":"C","exactAnswerLine":"Answer: C) Control network traffic with security rules"},{"id":4,"questionText":"4. How does an NSG filter network traffic?","options":[{"key":"A","label":"A) By user roles","fullText":"A) By user roles"},{"key":"B","label":"B) By IP addresses, ports, and protocols","fullText":"B) By IP addresses, ports, and protocols"},{"key":"C","label":"C) By storage keys","fullText":"C) By storage keys"},{"key":"D","label":"D) By database tables","fullText":"D) By database tables"}],"correctKey":"B","exactAnswerLine":"Answer: B) By IP addresses, ports, and protocols"},{"id":5,"questionText":"5. How does an Azure VNet help secure Azure resources?","options":[{"key":"A","label":"A) By grouping resources in a private network","fullText":"A) By grouping resources in a private network"},{"key":"B","label":"B) By making resources public","fullText":"B) By making resources public"},{"key":"C","label":"C) By disabling security rules","fullText":"C) By disabling security rules"},{"key":"D","label":"D) By removing subnets","fullText":"D) By removing subnets"}],"correctKey":"A","exactAnswerLine":"Answer: A) By grouping resources in a private network"},{"id":6,"questionText":"6. How does an NSG control inbound and outbound traffic?","options":[{"key":"A","label":"A) By using security rules","fullText":"A) By using security rules"},{"key":"B","label":"B) By creating subscriptions","fullText":"B) By creating subscriptions"},{"key":"C","label":"C) By storing passwords","fullText":"C) By storing passwords"},{"key":"D","label":"D) By managing backups","fullText":"D) By managing backups"}],"correctKey":"A","exactAnswerLine":"Answer: A) By using security rules"},{"id":7,"questionText":"7. How does Azure VPN Gateway support secure connectivity?","options":[{"key":"A","label":"A) By storing files","fullText":"A) By storing files"},{"key":"B","label":"B) By creating an encrypted connection","fullText":"B) By creating an encrypted connection"},{"key":"C","label":"C) By managing user roles","fullText":"C) By managing user roles"},{"key":"D","label":"D) By monitoring applications","fullText":"D) By monitoring applications"}],"correctKey":"B","exactAnswerLine":"Answer: B) By creating an encrypted connection"},{"id":8,"questionText":"8. How does an NSG use IP addresses, ports, and protocols?","options":[{"key":"A","label":"A) To assign user roles","fullText":"A) To assign user roles"},{"key":"B","label":"B) To filter network traffic","fullText":"B) To filter network traffic"},{"key":"C","label":"C) To store keys","fullText":"C) To store keys"},{"key":"D","label":"D) To manage billing","fullText":"D) To manage billing"}],"correctKey":"B","exactAnswerLine":"Answer: B) To filter network traffic"},{"id":9,"questionText":"9. What is the main purpose of Azure ExpressRoute?","options":[{"key":"A","label":"A) Provide a dedicated private connection","fullText":"A) Provide a dedicated private connection"},{"key":"B","label":"B) Create security rules","fullText":"B) Create security rules"},{"key":"C","label":"C) Manage VMs","fullText":"C) Manage VMs"},{"key":"D","label":"D) Store backups","fullText":"D) Store backups"}],"correctKey":"A","exactAnswerLine":"Answer: A) Provide a dedicated private connection"},{"id":10,"questionText":"10. How does a subnet relate to a VNet?","options":[{"key":"A","label":"A) It replaces the VNet","fullText":"A) It replaces the VNet"},{"key":"B","label":"B) It divides the VNet into smaller networks","fullText":"B) It divides the VNet into smaller networks"},{"key":"C","label":"C) It manages billing","fullText":"C) It manages billing"},{"key":"D","label":"D) It stores backup files","fullText":"D) It stores backup files"}],"correctKey":"B","exactAnswerLine":"Answer: B) It divides the VNet into smaller networks"},{"id":11,"questionText":"11. How would you use a VNet to secure Azure resources?","options":[{"key":"A","label":"A) Expose resources publicly","fullText":"A) Expose resources publicly"},{"key":"B","label":"B) Disable segmentation","fullText":"B) Disable segmentation"},{"key":"C","label":"C) Isolate resources in a VNet","fullText":"C) Isolate resources in a VNet"},{"key":"D","label":"D) Remove network rules","fullText":"D) Remove network rules"}],"correctKey":"C","exactAnswerLine":"Answer: C) Isolate resources in a VNet"},{"id":12,"questionText":"12. What approach would you use to protect an Azure application from DDoS attacks?","options":[{"key":"A","label":"A) Disable monitoring","fullText":"A) Disable monitoring"},{"key":"B","label":"B) Enable Azure DDoS Protection","fullText":"B) Enable Azure DDoS Protection"},{"key":"C","label":"C) Remove the VNet","fullText":"C) Remove the VNet"},{"key":"D","label":"D) Allow all traffic","fullText":"D) Allow all traffic"}],"correctKey":"B","exactAnswerLine":"Answer: B) Enable Azure DDoS Protection"},{"id":13,"questionText":"13. How would you use an NSG to protect a VM?","options":[{"key":"A","label":"A) Open every port","fullText":"A) Open every port"},{"key":"B","label":"B) Remove the NSG","fullText":"B) Remove the NSG"},{"key":"C","label":"C) Allow only authorized traffic","fullText":"C) Allow only authorized traffic"},{"key":"D","label":"D) Make the VM public","fullText":"D) Make the VM public"}],"correctKey":"C","exactAnswerLine":"Answer: C) Allow only authorized traffic"},{"id":14,"questionText":"14. What would you do to connect an on-premises network securely to Azure?","options":[{"key":"A","label":"A) Use an unencrypted link","fullText":"A) Use an unencrypted link"},{"key":"B","label":"B) Use Azure DNS","fullText":"B) Use Azure DNS"},{"key":"C","label":"C) Configure Azure VPN Gateway","fullText":"C) Configure Azure VPN Gateway"},{"key":"D","label":"D) Disable encryption","fullText":"D) Disable encryption"}],"correctKey":"C","exactAnswerLine":"Answer: C) Configure Azure VPN Gateway"},{"id":15,"questionText":"15. What approach would you use to provide private access from a VNet to Azure Storage?","options":[{"key":"A","label":"A) Make the storage account publicly accessible","fullText":"A) Make the storage account publicly accessible"},{"key":"B","label":"B) Configure a Private Endpoint for the storage account","fullText":"B) Configure a Private Endpoint for the storage account"},{"key":"C","label":"C) Disable authentication for the storage account","fullText":"C) Disable authentication for the storage account"},{"key":"D","label":"D) Remove the VNet configuration","fullText":"D) Remove the VNet configuration"}],"correctKey":"B","exactAnswerLine":"Answer: B) Configure a Private Endpoint for the storage account"},{"id":16,"questionText":"16. What approach would you use for a dedicated private Azure connection?","options":[{"key":"A","label":"A) Use Azure ExpressRoute","fullText":"A) Use Azure ExpressRoute"},{"key":"B","label":"B) Use Azure Backup","fullText":"B) Use Azure Backup"},{"key":"C","label":"C) Use Azure DNS","fullText":"C) Use Azure DNS"},{"key":"D","label":"D) Use an NSG","fullText":"D) Use an NSG"}],"correctKey":"A","exactAnswerLine":"Answer: A) Use Azure ExpressRoute"},{"id":17,"questionText":"17. How would you secure communication between Azure VMs?","options":[{"key":"A","label":"A) Connect them directly to the public Internet","fullText":"A) Connect them directly to the public Internet"},{"key":"B","label":"B) Disable network rules","fullText":"B) Disable network rules"},{"key":"C","label":"C) Use a VNet with NSG rules","fullText":"C) Use a VNet with NSG rules"},{"key":"D","label":"D) Remove the subnet","fullText":"D) Remove the subnet"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use a VNet with NSG rules"},{"id":18,"questionText":"18. What would you do to block unauthorized inbound traffic?","options":[{"key":"A","label":"A) Allow all traffic","fullText":"A) Allow all traffic"},{"key":"B","label":"B) Disable the NSG","fullText":"B) Disable the NSG"},{"key":"C","label":"C) Configure NSG rules","fullText":"C) Configure NSG rules"},{"key":"D","label":"D) Remove authentication","fullText":"D) Remove authentication"}],"correctKey":"C","exactAnswerLine":"Answer: C) Configure NSG rules"},{"id":19,"questionText":"19. How would you use Azure Firewall to secure VM traffic?","options":[{"key":"A","label":"A) Allow unrestricted traffic","fullText":"A) Allow unrestricted traffic"},{"key":"B","label":"B) Apply firewall rules to filter traffic","fullText":"B) Apply firewall rules to filter traffic"},{"key":"C","label":"C) Disable the firewall","fullText":"C) Disable the firewall"},{"key":"D","label":"D) Remove the VNet","fullText":"D) Remove the VNet"}],"correctKey":"B","exactAnswerLine":"Answer: B) Apply firewall rules to filter traffic"},{"id":20,"questionText":"20. What approach would you use to improve Azure network security?","options":[{"key":"A","label":"A) Use passwords only","fullText":"A) Use passwords only"},{"key":"B","label":"B) Disable monitoring","fullText":"B) Disable monitoring"},{"key":"C","label":"C) Combine VNet, NSG, Firewall, and DDoS Protection","fullText":"C) Combine VNet, NSG, Firewall, and DDoS Protection"},{"key":"D","label":"D) Make all resources public","fullText":"D) Make all resources public"}],"correctKey":"C","exactAnswerLine":"Answer: C) Combine VNet, NSG, Firewall, and DDoS Protection"}]},{"id":"module-4","tabLabel":"Module 4","moduleHeader":"MODULE IV","moduleTitle":"DATA AND PLATFORM PROTECTION ENCRYPTION","sectionSubtitle":"Objective Type Questions (1 Marks)","questions":[{"id":1,"questionText":"1. How would you protect data stored in Azure Blob Storage?","options":[{"key":"A","label":"A) Disable encryption","fullText":"A) Disable encryption"},{"key":"B","label":"B) Enable Azure Storage Service Encryption","fullText":"B) Enable Azure Storage Service Encryption"},{"key":"C","label":"C) Make the container public","fullText":"C) Make the container public"},{"key":"D","label":"D) Store data as plain text","fullText":"D) Store data as plain text"}],"correctKey":"B","exactAnswerLine":"Answer: B) Enable Azure Storage Service Encryption"},{"id":2,"questionText":"2. How would you protect data moving between a browser and Azure?","options":[{"key":"A","label":"A) Use data compression","fullText":"A) Use data compression"},{"key":"B","label":"B) Use HTTP only","fullText":"B) Use HTTP only"},{"key":"C","label":"C) Use HTTPS/TLS","fullText":"C) Use HTTPS/TLS"},{"key":"D","label":"D) Delete the data","fullText":"D) Delete the data"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use HTTPS/TLS"},{"id":3,"questionText":"3. How would you securely manage keys, secrets, and certificates in Azure?","options":[{"key":"A","label":"A) Use Azure Key Vault","fullText":"A) Use Azure Key Vault"},{"key":"B","label":"B) Use Azure DNS","fullText":"B) Use Azure DNS"},{"key":"C","label":"C) Use Azure Monitor","fullText":"C) Use Azure Monitor"},{"key":"D","label":"D) Use Azure Firewall","fullText":"D) Use Azure Firewall"}],"correctKey":"A","exactAnswerLine":"Answer: A) Use Azure Key Vault"},{"id":4,"questionText":"4. What approach would you use to protect data in Azure SQL Database?","options":[{"key":"A","label":"A) Use Azure DNS","fullText":"A) Use Azure DNS"},{"key":"B","label":"B) Use TDE","fullText":"B) Use TDE"},{"key":"C","label":"C) Use a Load Balancer","fullText":"C) Use a Load Balancer"},{"key":"D","label":"D) Use an NSG","fullText":"D) Use an NSG"}],"correctKey":"B","exactAnswerLine":"Answer: B) Use TDE"},{"id":5,"questionText":"5. What approach would you use to protect Azure VM disks?","options":[{"key":"A","label":"A) Disable encryption","fullText":"A) Disable encryption"},{"key":"B","label":"B) Make the disks public","fullText":"B) Make the disks public"},{"key":"C","label":"C) Use Azure Disk Encryption","fullText":"C) Use Azure Disk Encryption"},{"key":"D","label":"D) Remove disk security","fullText":"D) Remove disk security"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use Azure Disk Encryption"},{"id":6,"questionText":"6. How would you securely manage cryptographic keys in Azure?","options":[{"key":"A","label":"A) Email the keys to users","fullText":"A) Email the keys to users"},{"key":"B","label":"B) Store the keys in a text file","fullText":"B) Store the keys in a text file"},{"key":"C","label":"C) Store and manage the keys using Azure Key Vault","fullText":"C) Store and manage the keys using Azure Key Vault"},{"key":"D","label":"D) Hardcode the keys in the application","fullText":"D) Hardcode the keys in the application"}],"correctKey":"C","exactAnswerLine":"Answer: C) Store and manage the keys using Azure Key Vault"},{"id":7,"questionText":"7. How would you identify vulnerabilities and misconfigurations in Azure workloads?","options":[{"key":"A","label":"A) Use Azure DNS","fullText":"A) Use Azure DNS"},{"key":"B","label":"B) Use Microsoft Defender for Cloud","fullText":"B) Use Microsoft Defender for Cloud"},{"key":"C","label":"C) Use a Load Balancer","fullText":"C) Use a Load Balancer"},{"key":"D","label":"D) Disable alerts","fullText":"D) Disable alerts"}],"correctKey":"B","exactAnswerLine":"Answer: B) Use Microsoft Defender for Cloud"},{"id":8,"questionText":"8. How would you keep passwords and API keys out of application code?","options":[{"key":"A","label":"A) Hardcode them","fullText":"A) Hardcode them"},{"key":"B","label":"B) Save them in a public file","fullText":"B) Save them in a public file"},{"key":"C","label":"C) Store them in Azure Key Vault","fullText":"C) Store them in Azure Key Vault"},{"key":"D","label":"D) Print them in logs","fullText":"D) Print them in logs"}],"correctKey":"C","exactAnswerLine":"Answer: C) Store them in Azure Key Vault"},{"id":9,"questionText":"9. How would you protect data while it is stored in Azure?","options":[{"key":"A","label":"A) Use encryption at rest","fullText":"A) Use encryption at rest"},{"key":"B","label":"B) Use compression only","fullText":"B) Use compression only"},{"key":"C","label":"C) Disable encryption","fullText":"C) Disable encryption"},{"key":"D","label":"D) Store it as plain text","fullText":"D) Store it as plain text"}],"correctKey":"A","exactAnswerLine":"Answer: A) Use encryption at rest"},{"id":10,"questionText":"10. How would you protect data while it is being transferred?","options":[{"key":"A","label":"A) Use plain HTTP","fullText":"A) Use plain HTTP"},{"key":"B","label":"B) Disable TLS","fullText":"B) Disable TLS"},{"key":"C","label":"C) Use encryption in transit","fullText":"C) Use encryption in transit"},{"key":"D","label":"D) Use compression only","fullText":"D) Use compression only"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use encryption in transit"},{"id":11,"questionText":"11. What would you do to protect sensitive data in Azure Storage?","options":[{"key":"A","label":"A) Make the container public","fullText":"A) Make the container public"},{"key":"B","label":"B) Enable encryption at rest","fullText":"B) Enable encryption at rest"},{"key":"C","label":"C) Remove encryption","fullText":"C) Remove encryption"},{"key":"D","label":"D) Disable access control","fullText":"D) Disable access control"}],"correctKey":"B","exactAnswerLine":"Answer: B) Enable encryption at rest"},{"id":12,"questionText":"12. How would you securely manage application secrets?","options":[{"key":"A","label":"A) Store them in source code","fullText":"A) Store them in source code"},{"key":"B","label":"B) Email them","fullText":"B) Email them"},{"key":"C","label":"C) Store them in Azure Key Vault","fullText":"C) Store them in Azure Key Vault"},{"key":"D","label":"D) Put them in a public repository","fullText":"D) Put them in a public repository"}],"correctKey":"C","exactAnswerLine":"Answer: C) Store them in Azure Key Vault"},{"id":13,"questionText":"13. How would you secure data sent to an Azure web application?","options":[{"key":"A","label":"A) Use HTTPS/TLS","fullText":"A) Use HTTPS/TLS"},{"key":"B","label":"B) Use HTTP only","fullText":"B) Use HTTP only"},{"key":"C","label":"C) Use Disk Encryption","fullText":"C) Use Disk Encryption"},{"key":"D","label":"D) Use compression only","fullText":"D) Use compression only"}],"correctKey":"A","exactAnswerLine":"Answer: A) Use HTTPS/TLS"},{"id":14,"questionText":"14. What approach would you use to protect sensitive VM disks?","options":[{"key":"A","label":"A) Leave them unencrypted","fullText":"A) Leave them unencrypted"},{"key":"B","label":"B) Apply Azure Disk Encryption","fullText":"B) Apply Azure Disk Encryption"},{"key":"C","label":"C) Make them public","fullText":"C) Make them public"},{"key":"D","label":"D) Disable disk security","fullText":"D) Disable disk security"}],"correctKey":"B","exactAnswerLine":"Answer: B) Apply Azure Disk Encryption"},{"id":15,"questionText":"15. What approach would you apply to securely manage passwords and application secrets in Azure?","options":[{"key":"A","label":"A) Store them in a configuration file","fullText":"A) Store them in a configuration file"},{"key":"B","label":"B) Print them in application logs","fullText":"B) Print them in application logs"},{"key":"C","label":"C) Store and manage them using Azure Key Vault","fullText":"C) Store and manage them using Azure Key Vault"},{"key":"D","label":"D) Share them through email","fullText":"D) Share them through email"}],"correctKey":"C","exactAnswerLine":"Answer: C) Store and manage them using Azure Key Vault"},{"id":16,"questionText":"16. How would you protect sensitive organizational data at rest?","options":[{"key":"A","label":"A) Store it as plain text","fullText":"A) Store it as plain text"},{"key":"B","label":"B) Disable encryption","fullText":"B) Disable encryption"},{"key":"C","label":"C) Use encryption at rest","fullText":"C) Use encryption at rest"},{"key":"D","label":"D) Make it public","fullText":"D) Make it public"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use encryption at rest"},{"id":17,"questionText":"17. What would you do to protect information transferred between Azure services?","options":[{"key":"A","label":"A) Use unencrypted FTP","fullText":"A) Use unencrypted FTP"},{"key":"B","label":"B) Disable TLS","fullText":"B) Disable TLS"},{"key":"C","label":"C) Use encryption in transit","fullText":"C) Use encryption in transit"},{"key":"D","label":"D) Remove security controls","fullText":"D) Remove security controls"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use encryption in transit"},{"id":18,"questionText":"18. What approach would you use to securely manage certificates for an Azure application?","options":[{"key":"A","label":"A) Store them in a shared drive","fullText":"A) Store them in a shared drive"},{"key":"B","label":"B) Embed them in source code","fullText":"B) Embed them in source code"},{"key":"C","label":"C) Use Azure Key Vault","fullText":"C) Use Azure Key Vault"},{"key":"D","label":"D) Leave them unmanaged","fullText":"D) Leave them unmanaged"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use Azure Key Vault"},{"id":19,"questionText":"19. What approach would you use to prevent API keys from being exposed?","options":[{"key":"A","label":"A) Hardcode the keys","fullText":"A) Hardcode the keys"},{"key":"B","label":"B) Share them by email","fullText":"B) Share them by email"},{"key":"C","label":"C) Save them in a plain-text file","fullText":"C) Save them in a plain-text file"},{"key":"D","label":"D) Store them in Azure Key Vault","fullText":"D) Store them in Azure Key Vault"}],"correctKey":"D","exactAnswerLine":"Answer: D) Store them in Azure Key Vault"},{"id":20,"questionText":"20. What approach would you use to identify security weaknesses in Azure workloads?","options":[{"key":"A","label":"A) Disable security alerts","fullText":"A) Disable security alerts"},{"key":"B","label":"B) Use manual review only","fullText":"B) Use manual review only"},{"key":"C","label":"C) Use Azure DNS","fullText":"C) Use Azure DNS"},{"key":"D","label":"D) Use Microsoft Defender for Cloud","fullText":"D) Use Microsoft Defender for Cloud"}],"correctKey":"D","exactAnswerLine":"Answer: D) Use Microsoft Defender for Cloud"}]},{"id":"module-5","tabLabel":"Module 5","moduleHeader":"MODULE 5","moduleTitle":"SECURITY MONITORING AND COMPLIANCE","sectionSubtitle":"Objective Type Questions (1 Marks)","questions":[{"id":1,"questionText":"1. What approach would you use to detect a public Azure Storage misconfiguration?","options":[{"key":"A","label":"A) Use Azure DNS","fullText":"A) Use Azure DNS"},{"key":"B","label":"B) Use Microsoft Defender for Cloud","fullText":"B) Use Microsoft Defender for Cloud"},{"key":"C","label":"C) Use Azure Load Balancer","fullText":"C) Use Azure Load Balancer"},{"key":"D","label":"D) Use Azure VNet","fullText":"D) Use Azure VNet"}],"correctKey":"B","exactAnswerLine":"Answer: B) Use Microsoft Defender for Cloud"},{"id":2,"questionText":"2. What approach would you use to analyze collected Azure security logs?","options":[{"key":"A","label":"A) Use Azure Storage","fullText":"A) Use Azure Storage"},{"key":"B","label":"B) Use Azure DNS","fullText":"B) Use Azure DNS"},{"key":"C","label":"C) Use Log Analytics","fullText":"C) Use Log Analytics"},{"key":"D","label":"D) Use Azure Load Balancer","fullText":"D) Use Azure Load Balancer"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use Log Analytics"},{"id":3,"questionText":"3. What would you do if an Azure VM has known security vulnerabilities?","options":[{"key":"A","label":"A) Ignore the alert","fullText":"A) Ignore the alert"},{"key":"B","label":"B) Disable monitoring","fullText":"B) Disable monitoring"},{"key":"C","label":"C) Apply security patches","fullText":"C) Apply security patches"},{"key":"D","label":"D) Delete the VM","fullText":"D) Delete the VM"}],"correctKey":"C","exactAnswerLine":"Answer: C) Apply security patches"},{"id":4,"questionText":"4. How would you respond to repeated failed admin logins from one IP?","options":[{"key":"A","label":"A) Ignore the attempts","fullText":"A) Ignore the attempts"},{"key":"B","label":"B) Investigate for a brute-force attack","fullText":"B) Investigate for a brute-force attack"},{"key":"C","label":"C) Give more access","fullText":"C) Give more access"},{"key":"D","label":"D) Disable logging","fullText":"D) Disable logging"}],"correctKey":"B","exactAnswerLine":"Answer: B) Investigate for a brute-force attack"},{"id":5,"questionText":"5. What approach would you use if a user suddenly accesses data from another country?","options":[{"key":"A","label":"A) Treat it as anomalous activity","fullText":"A) Treat it as anomalous activity"},{"key":"B","label":"B) Grant more access","fullText":"B) Grant more access"},{"key":"C","label":"C) Ignore the activity","fullText":"C) Ignore the activity"},{"key":"D","label":"D) Disable monitoring","fullText":"D) Disable monitoring"}],"correctKey":"A","exactAnswerLine":"Answer: A) Treat it as anomalous activity"},{"id":6,"questionText":"6. What approach would you use to detect a malicious file on an Azure VM?","options":[{"key":"A","label":"A) Use Azure DNS","fullText":"A) Use Azure DNS"},{"key":"B","label":"B) Use a Load Balancer","fullText":"B) Use a Load Balancer"},{"key":"C","label":"C) Use Microsoft Defender for Cloud","fullText":"C) Use Microsoft Defender for Cloud"},{"key":"D","label":"D) Use Resource Manager","fullText":"D) Use Resource Manager"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use Microsoft Defender for Cloud"},{"id":7,"questionText":"7. What approach would you use to detect an unusual increase in login attempts?","options":[{"key":"A","label":"A) Delete the logs","fullText":"A) Delete the logs"},{"key":"B","label":"B) Use anomaly detection","fullText":"B) Use anomaly detection"},{"key":"C","label":"C) Disable monitoring","fullText":"C) Disable monitoring"},{"key":"D","label":"D) Compress the files","fullText":"D) Compress the files"}],"correctKey":"B","exactAnswerLine":"Answer: B) Use anomaly detection"},{"id":8,"questionText":"8. How would you continuously monitor Azure logs and metrics?","options":[{"key":"A","label":"A) Use Azure Monitor","fullText":"A) Use Azure Monitor"},{"key":"B","label":"B) Use Azure DNS","fullText":"B) Use Azure DNS"},{"key":"C","label":"C) Use Storage Explorer","fullText":"C) Use Storage Explorer"},{"key":"D","label":"D) Use a Load Balancer","fullText":"D) Use a Load Balancer"}],"correctKey":"A","exactAnswerLine":"Answer: A) Use Azure Monitor"},{"id":9,"questionText":"9. What approach would you use when patient data is unencrypted and users have excessive permissions?","options":[{"key":"A","label":"A) Increase storage capacity","fullText":"A) Increase storage capacity"},{"key":"B","label":"B) Ignore the issue","fullText":"B) Ignore the issue"},{"key":"C","label":"C) Encrypt the data and reduce excessive permissions","fullText":"C) Encrypt the data and reduce excessive permissions"},{"key":"D","label":"D) Disable auditing","fullText":"D) Disable auditing"}],"correctKey":"C","exactAnswerLine":"Answer: C) Encrypt the data and reduce excessive permissions"},{"id":10,"questionText":"10. What approach would you use to check Azure resources against ISO 27001 and GDPR requirements?","options":[{"key":"A","label":"A) Use Azure DNS","fullText":"A) Use Azure DNS"},{"key":"B","label":"B) Use Defender for Cloud compliance tools","fullText":"B) Use Defender for Cloud compliance tools"},{"key":"C","label":"C) Use a Load Balancer","fullText":"C) Use a Load Balancer"},{"key":"D","label":"D) Use Azure VNet","fullText":"D) Use Azure VNet"}],"correctKey":"B","exactAnswerLine":"Answer: B) Use Defender for Cloud compliance tools"},{"id":11,"questionText":"11. What approach would you use to secure publicly exposed Azure Storage?","options":[{"key":"A","label":"A) Assume it is safe","fullText":"A) Assume it is safe"},{"key":"B","label":"B) Wait for a complaint","fullText":"B) Wait for a complaint"},{"key":"C","label":"C) Detect and correct the misconfiguration","fullText":"C) Detect and correct the misconfiguration"},{"key":"D","label":"D) Disable monitoring","fullText":"D) Disable monitoring"}],"correctKey":"C","exactAnswerLine":"Answer: C) Detect and correct the misconfiguration"},{"id":12,"questionText":"12. What approach would you use for a VM with missing security patches?","options":[{"key":"A","label":"A) Leave it outdated","fullText":"A) Leave it outdated"},{"key":"B","label":"B) Disable monitoring","fullText":"B) Disable monitoring"},{"key":"C","label":"C) Apply the required patches","fullText":"C) Apply the required patches"},{"key":"D","label":"D) Delete security logs","fullText":"D) Delete security logs"}],"correctKey":"C","exactAnswerLine":"Answer: C) Apply the required patches"},{"id":13,"questionText":"13. How would you respond to repeated failed admin logins?","options":[{"key":"A","label":"A) Allow more attempts","fullText":"A) Allow more attempts"},{"key":"B","label":"B) Ignore the attempts","fullText":"B) Ignore the attempts"},{"key":"C","label":"C) Identify brute-force activity and apply controls","fullText":"C) Identify brute-force activity and apply controls"},{"key":"D","label":"D) Remove MFA","fullText":"D) Remove MFA"}],"correctKey":"C","exactAnswerLine":"Answer: C) Identify brute-force activity and apply controls"},{"id":14,"questionText":"14. What would you do if a user accesses sensitive resources from an unusual location?","options":[{"key":"A","label":"A) Grant automatic access","fullText":"A) Grant automatic access"},{"key":"B","label":"B) Require additional verification","fullText":"B) Require additional verification"},{"key":"C","label":"C) Ignore the activity","fullText":"C) Ignore the activity"},{"key":"D","label":"D) Disable all alerts","fullText":"D) Disable all alerts"}],"correctKey":"B","exactAnswerLine":"Answer: B) Require additional verification"},{"id":15,"questionText":"15. What approach would you use during an Azure security investigation with Azure Monitor?","options":[{"key":"A","label":"A) Disable telemetry","fullText":"A) Disable telemetry"},{"key":"B","label":"B) Delete logs","fullText":"B) Delete logs"},{"key":"C","label":"C) Review logs and metrics","fullText":"C) Review logs and metrics"},{"key":"D","label":"D) Use screenshots only","fullText":"D) Use screenshots only"}],"correctKey":"C","exactAnswerLine":"Answer: C) Review logs and metrics"},{"id":16,"questionText":"16. What approach would you use to investigate suspicious security logs?","options":[{"key":"A","label":"A) Delete the logs","fullText":"A) Delete the logs"},{"key":"B","label":"B) Query them with Log Analytics","fullText":"B) Query them with Log Analytics"},{"key":"C","label":"C) Send them to an unmonitored server","fullText":"C) Send them to an unmonitored server"},{"key":"D","label":"D) Ignore them","fullText":"D) Ignore them"}],"correctKey":"B","exactAnswerLine":"Answer: B) Query them with Log Analytics"},{"id":17,"questionText":"17. What would you do if malware starts running on an Azure VM?","options":[{"key":"A","label":"A) Leave the VM running","fullText":"A) Leave the VM running"},{"key":"B","label":"B) Disable monitoring","fullText":"B) Disable monitoring"},{"key":"C","label":"C) Use Defender for Cloud and isolate the VM","fullText":"C) Use Defender for Cloud and isolate the VM"},{"key":"D","label":"D) Ignore the malware","fullText":"D) Ignore the malware"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use Defender for Cloud and isolate the VM"},{"id":18,"questionText":"18. How would you detect unusual login activity?","options":[{"key":"A","label":"A) Ignore the pattern","fullText":"A) Ignore the pattern"},{"key":"B","label":"B) Review it once a year","fullText":"B) Review it once a year"},{"key":"C","label":"C) Delete authentication logs","fullText":"C) Delete authentication logs"},{"key":"D","label":"D) Use statistical anomaly detection","fullText":"D) Use statistical anomaly detection"}],"correctKey":"D","exactAnswerLine":"Answer: D) Use statistical anomaly detection"},{"id":19,"questionText":"19. What approach would you use to check ISO 27001 and GDPR compliance?","options":[{"key":"A","label":"A) Disable audit logs","fullText":"A) Disable audit logs"},{"key":"B","label":"B) Assume compliance","fullText":"B) Assume compliance"},{"key":"C","label":"C) Use compliance monitoring and reports","fullText":"C) Use compliance monitoring and reports"},{"key":"D","label":"D) Check only after an incident","fullText":"D) Check only after an incident"}],"correctKey":"C","exactAnswerLine":"Answer: C) Use compliance monitoring and reports"},{"id":20,"questionText":"20. What approach would you use to improve Azure security using Secure Score?","options":[{"key":"A","label":"A) Use Secure Score for billing","fullText":"A) Use Secure Score for billing"},{"key":"B","label":"B) Ignore security recommendations","fullText":"B) Ignore security recommendations"},{"key":"C","label":"C) Disable security settings","fullText":"C) Disable security settings"},{"key":"D","label":"D) Follow Secure Score recommendations","fullText":"D) Follow Secure Score recommendations"}],"correctKey":"D","exactAnswerLine":"Answer: D) Follow Secure Score recommendations"}]}];
 
-      MODULES.forEach(function (mod) {
-        answersByModule[mod.id] = {};
-        scoreVisibleByModule[mod.id] = false;
+    let activeModuleIndex = 0;
+    // answers[moduleId][questionId] = 'A' | 'B' | 'C' | 'D'
+    const answers = {};
+    let showScore = false;
+
+    QUIZ_MODULES.forEach((m) => {
+      answers[m.id] = {};
+    });
+
+    const tabsBar = document.getElementById('tabsBar');
+    const moduleHeading = document.getElementById('moduleHeading');
+    const moduleMeta = document.getElementById('moduleMeta');
+    const scorePanel = document.getElementById('scorePanel');
+    const questionsList = document.getElementById('questionsList');
+    const overallProgress = document.getElementById('overallProgress');
+
+    function getModuleStats(mod) {
+      const modAnswers = answers[mod.id] || {};
+      let answered = 0;
+      let correct = 0;
+      mod.questions.forEach((q) => {
+        if (modAnswers[q.id]) {
+          answered++;
+          if (modAnswers[q.id] === q.correctKey) {
+            correct++;
+          }
+        }
       });
+      return { total: mod.questions.length, answered, correct };
+    }
 
-      const tabsEl = document.getElementById('module-tabs');
-      const listEl = document.getElementById('questions-list');
-      const progressEl = document.getElementById('module-progress');
-      const showScoreBtn = document.getElementById('show-score-btn');
-      const resetModuleBtn = document.getElementById('reset-module-btn');
-      const scoreBoxEl = document.getElementById('score-box');
-      const scoreHeadingEl = document.getElementById('score-heading');
-      const scoreMetaEl = document.getElementById('score-meta');
+    function getOverallStats() {
+      let total = 0;
+      let answered = 0;
+      let correct = 0;
+      QUIZ_MODULES.forEach((m) => {
+        const s = getModuleStats(m);
+        total += s.total;
+        answered += s.answered;
+        correct += s.correct;
+      });
+      return { total, answered, correct };
+    }
 
-      function renderTabs() {
-        tabsEl.innerHTML = '';
-        MODULES.forEach(function (mod, idx) {
+    function renderTabs() {
+      tabsBar.innerHTML = '';
+      QUIZ_MODULES.forEach((mod, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn' + (idx === activeModuleIndex ? ' active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === activeModuleIndex ? 'true' : 'false');
+        btn.textContent = mod.tabLabel;
+        btn.addEventListener('click', () => {
+          activeModuleIndex = idx;
+          showScore = false;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        tabsBar.appendChild(btn);
+      });
+    }
+
+    function renderScorePanel(mod) {
+      if (!showScore) {
+        scorePanel.classList.remove('visible');
+        scorePanel.innerHTML = '';
+        return;
+      }
+      const modStats = getModuleStats(mod);
+      const allStats = getOverallStats();
+      const modPct = modStats.total ? Math.round((modStats.correct / modStats.total) * 100) : 0;
+      const allPct = allStats.total ? Math.round((allStats.correct / allStats.total) * 100) : 0;
+
+      scorePanel.classList.add('visible');
+      scorePanel.innerHTML =
+        '<h3>' + mod.moduleHeader + ' — ' + mod.moduleTitle + '</h3>' +
+        '<p>Module Score: <strong>' + modStats.correct + ' / ' + modStats.total + '</strong> (' + modPct + '%) · Answered: ' + modStats.answered + ' / ' + modStats.total + '</p>' +
+        '<p style="margin-top: 4px;">Overall Score (All Modules): <strong>' + allStats.correct + ' / ' + allStats.total + '</strong> (' + allPct + '%) · Answered: ' + allStats.answered + ' / ' + allStats.total + '</p>';
+    }
+
+    function renderQuestions(mod) {
+      questionsList.innerHTML = '';
+      const modAnswers = answers[mod.id] || {};
+
+      mod.questions.forEach((q) => {
+        const selectedKey = modAnswers[q.id];
+        const isAnswered = Boolean(selectedKey);
+        const isCorrect = selectedKey === q.correctKey;
+
+        const card = document.createElement('article');
+        card.className = 'question-card';
+
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.textContent = q.questionText;
+        card.appendChild(qText);
+
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+
+        q.options.forEach((opt) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.role = 'tab';
-          btn.className = 'tab-btn' + (idx === activeModuleIndex ? ' active' : '');
-          btn.setAttribute('aria-selected', idx === activeModuleIndex ? 'true' : 'false');
-          btn.textContent = mod.label;
-          btn.addEventListener('click', function () {
-            activeModuleIndex = idx;
-            renderAll();
-          });
-          tabsEl.appendChild(btn);
-        });
-      }
+          btn.className = 'option-btn';
+          btn.disabled = isAnswered;
 
-      function renderQuestions() {
-        const mod = MODULES[activeModuleIndex];
-        const modAnswers = answersByModule[mod.id];
-        listEl.innerHTML = '';
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = opt.fullText;
+          btn.appendChild(labelSpan);
 
-        mod.questions.forEach(function (q) {
-          const selectedKey = modAnswers[q.number] || null;
-          const isAnswered = selectedKey !== null;
-          const isWrongSelection = isAnswered && selectedKey !== q.correctKey;
-
-          const card = document.createElement('article');
-          card.className = 'q-card';
-
-          const title = document.createElement('h2');
-          title.className = 'q-title';
-          title.textContent = q.question;
-          card.appendChild(title);
-
-          const optsWrap = document.createElement('div');
-          optsWrap.className = 'options';
-
-          q.options.forEach(function (opt) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'opt-btn';
-            btn.disabled = isAnswered;
-
-            const labelSpan = document.createElement('span');
-            labelSpan.textContent = opt.text;
-            btn.appendChild(labelSpan);
-
-            if (isAnswered) {
-              const isSelected = opt.key === selectedKey;
-              const isCorrectOption = opt.key === q.correctKey;
-
-              if (isCorrectOption) {
-                btn.classList.add('is-correct');
-                const badge = document.createElement('span');
-                badge.className = 'opt-badge correct';
-                badge.textContent = isSelected ? '✓ Correct' : '✓ Correct Answer';
-                btn.appendChild(badge);
-              } else if (isSelected) {
-                btn.classList.add('is-wrong');
-                const badge = document.createElement('span');
-                badge.className = 'opt-badge wrong';
-                badge.textContent = '✕ Wrong';
-                btn.appendChild(badge);
-              } else {
-                btn.classList.add('is-dimmed');
-              }
-            } else {
-              btn.addEventListener('click', function () {
-                answersByModule[mod.id][q.number] = opt.key;
-                renderQuestions();
-                renderProgressAndScore();
-              });
-            }
-
-            optsWrap.appendChild(btn);
-          });
-
-          card.appendChild(optsWrap);
-
-          if (isWrongSelection) {
-            const callout = document.createElement('div');
-            callout.className = 'answer-callout';
-            callout.textContent = q.answerText;
-            card.appendChild(callout);
-          }
-
-          listEl.appendChild(card);
-        });
-      }
-
-      function renderProgressAndScore() {
-        const mod = MODULES[activeModuleIndex];
-        const modAnswers = answersByModule[mod.id];
-        const total = mod.questions.length;
-        let answered = 0;
-        let correct = 0;
-        let wrong = 0;
-
-        mod.questions.forEach(function (q) {
-          const picked = modAnswers[q.number];
-          if (picked) {
-            answered++;
-            if (picked === q.correctKey) {
-              correct++;
-            } else {
-              wrong++;
+          if (isAnswered) {
+            if (opt.key === q.correctKey) {
+              btn.classList.add('correct');
+              const tag = document.createElement('span');
+              tag.className = 'status-tag';
+              tag.textContent = selectedKey === opt.key ? '✓ Correct' : '✓ Correct Answer';
+              btn.appendChild(tag);
+            } else if (opt.key === selectedKey) {
+              btn.classList.add('wrong');
+              const tag = document.createElement('span');
+              tag.className = 'status-tag';
+              tag.textContent = '✕ Wrong';
+              btn.appendChild(tag);
             }
           }
+
+          btn.addEventListener('click', () => {
+            if (answers[mod.id][q.id]) return;
+            answers[mod.id][q.id] = opt.key;
+            render();
+          });
+
+          grid.appendChild(btn);
         });
 
-        progressEl.textContent = answered + ' / ' + total + ' answered';
+        card.appendChild(grid);
 
-        if (scoreVisibleByModule[mod.id]) {
-          const pct = Math.round((correct / total) * 100);
-          scoreHeadingEl.textContent = mod.label + ' Score: ' + correct + ' / ' + total + ' (' + pct + '%)';
-          scoreMetaEl.textContent = 'Correct: ' + correct + '  ·  Wrong: ' + wrong + '  ·  Unanswered: ' + (total - answered);
-          scoreBoxEl.classList.add('visible');
-        } else {
-          scoreBoxEl.classList.remove('visible');
+        if (isAnswered && !isCorrect) {
+          const reveal = document.createElement('div');
+          reveal.className = 'answer-reveal';
+          reveal.textContent = q.exactAnswerLine;
+          card.appendChild(reveal);
         }
-      }
 
-      function renderAll() {
-        renderTabs();
-        renderQuestions();
-        renderProgressAndScore();
-      }
-
-      showScoreBtn.addEventListener('click', function () {
-        const mod = MODULES[activeModuleIndex];
-        scoreVisibleByModule[mod.id] = true;
-        renderProgressAndScore();
-        scoreBoxEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        questionsList.appendChild(card);
       });
+    }
 
-      resetModuleBtn.addEventListener('click', function () {
-        const mod = MODULES[activeModuleIndex];
-        answersByModule[mod.id] = {};
-        scoreVisibleByModule[mod.id] = false;
-        renderQuestions();
-        renderProgressAndScore();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function render() {
+      const mod = QUIZ_MODULES[activeModuleIndex];
+      const modStats = getModuleStats(mod);
+      const allStats = getOverallStats();
+
+      renderTabs();
+      moduleHeading.textContent = mod.moduleHeader + ' — ' + mod.moduleTitle;
+      moduleMeta.textContent = mod.sectionSubtitle + ' · ' + modStats.answered + ' / ' + modStats.total + ' Answered · ' + modStats.correct + ' Correct';
+      overallProgress.textContent = 'Total Progress: ' + allStats.answered + ' / ' + allStats.total + ' Answered · ' + allStats.correct + ' Correct';
+
+      renderScorePanel(mod);
+      renderQuestions(mod);
+    }
+
+    document.getElementById('showScoreBtn').addEventListener('click', () => {
+      showScore = true;
+      renderScorePanel(QUIZ_MODULES[activeModuleIndex]);
+      scorePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('bottomScoreBtn').addEventListener('click', () => {
+      showScore = true;
+      renderScorePanel(QUIZ_MODULES[activeModuleIndex]);
+      scorePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('resetModuleBtn').addEventListener('click', () => {
+      const mod = QUIZ_MODULES[activeModuleIndex];
+      answers[mod.id] = {};
+      showScore = false;
+      render();
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      QUIZ_MODULES.forEach((m) => {
+        answers[m.id] = {};
       });
+      showScore = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
-      renderAll();
-    })();
+    render();
   </script>
 </body>
 </html>
